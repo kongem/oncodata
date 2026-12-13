@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>radResource | Patient health record</title>
+  <title>radResource | Patient Health Record</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
@@ -25,15 +25,6 @@
     .topbar-brand{height:34px;width:174px;object-fit:contain;object-position:left center;filter:brightness(0) invert(1)}
     .topbar-note{color:#a9e8f0;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
     main{width:min(1440px,calc(100% - 48px));margin:0 auto;padding:34px 0 56px}
-    #signed-out{min-height:calc(100vh - 140px);max-width:780px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 55px rgba(18,36,58,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 32px}
-    .hero-logo{display:block;width:min(100%,470px);height:auto;margin:0 auto 25px}
-    .hero-kicker{margin:0 0 12px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-    .hero-copy{max-width:480px;margin:0 0 27px;color:var(--muted);font-size:15px}
-    .signin-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
-    .signin-actions a{display:inline-block;text-decoration:none;font-weight:700;padding:11px 23px;border-radius:999px}
-    .signin-actions li:first-child a{background:var(--orange);color:white}
-    .signin-actions li:last-child a{border:1px solid var(--line);background:white;color:var(--navy)}
-    .signin-actions ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
     .page-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 20px}
     h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.055em;line-height:1.1;margin:4px 0 0;color:var(--navy)}
     h2{font-size:16px;letter-spacing:-.02em;margin:0;color:var(--navy)}
@@ -72,8 +63,6 @@
     @media(max-width:760px){
       .topbar-inner,main{width:calc(100% - 28px)}
       main{padding-top:20px}
-      #signed-out{min-height:calc(100vh - 100px);padding:36px 20px;border-radius:18px}
-      .hero-logo{width:min(100%,360px)}
       .clinical-grid{grid-template-columns:1fr}
       .clinical-card.wide{grid-column:auto}
       .clinical-list{grid-template-columns:1fr}
@@ -90,32 +79,21 @@
   <header class="topbar">
     <div class="topbar-inner">
       <img class="topbar-brand" src="./radresource-logo.svg" alt="radResource">
-      <span class="topbar-note">Patient health record</span>
+      <span class="topbar-note">Patient Health Record</span>
     </div>
   </header>
   <main>
-    <section id="signed-out">
-      <img class="hero-logo" src="./radresource-logo.svg" alt="radResource — precision health information">
-      <p class="hero-kicker">Radiation therapy · Connected care</p>
-      <p class="hero-copy">Your health information, organized into one clear view. Sign in securely to access your patient summary.</p>
-      <div class="signin-actions">
-        <ul>
-          <li><a href="./launch.html">Sign in</a></li>
-          <li><a href="./health.html">Health check</a></li>
-        </ul>
-      </div>
-    </section>
     <section id="record" hidden>
       <div class="page-heading">
-        <div><div class="eyebrow">Personal health information</div><h1>My health record</h1></div>
+        <div><div class="eyebrow">Personal health information</div><h1>My Health Record</h1></div>
         <a href="./" id="sign-out">Sign out</a>
       </div>
       <section class="identity-panel" aria-label="Patient identity">
         <div class="identity-avatar" aria-hidden="true">✳</div>
-        <div><div class="identity-label">Patient identity</div><p id="identity"></p></div>
+        <div><div class="identity-label">Patient Identity</div><p id="identity"></p></div>
       </section>
       <div class="section-heading">
-        <div><div class="eyebrow">Clinical overview</div><h2>Recent patient summary</h2><p>Recent information is shown first. Expand a section to view the full history.</p></div>
+        <div><div class="eyebrow">Clinical Overview</div><h2>Recent Patient Summary</h2><p>Recent information is shown first. Expand a section to view the full history.</p></div>
         <span class="date-chip">◷ &nbsp;Last 6 months</span>
       </div>
       <div class="clinical-grid">
@@ -141,11 +119,10 @@
         </section>
       </div>
       <section class="share-card" aria-labelledby="share-heading">
-        <div class="eyebrow" style="color:#8ed9e7">Secure sharing</div><h2 id="share-heading">SMART Health Link</h2>
+        <div class="eyebrow" style="color:#8ed9e7"></div><h2 id="share-heading">SMART Health Link</h2>
         <p>Generate a shareable link to your encrypted patient summary.</p>
         <p><button id="share" type="button">Create health link</button></p>
         <p id="share-status" role="status" class="muted"></p>
-        <label for="share-link">Your health link</label>
         <textarea id="share-link" hidden readonly></textarea>
         <div id="qr" aria-label="QR code for the SMART Health Link"></div>
       </section>
@@ -153,22 +130,13 @@
     <p id="error" class="error" hidden></p>
   </main>
   <script>
-    var params = new URLSearchParams(location.search);
-    var cameBackFromAuth = params.has("code") || params.has("error") || params.has("state");
     var summary = null;
 
-    // Hide the signed-out landing page immediately on an OAuth return so patients do not see sign-in and health-check links while their record loads.
-    if (cameBackFromAuth) {
-      document.getElementById("signed-out").hidden = true;
-      document.body.classList.add("auth-return");
-    }
-
+    // This page is the authenticated patient-record view; start the SMART session directly.
     FHIR.oauth2.ready()
       .then(loadSummary)
       .then(showSummary)
-      .catch(function (error) {
-        if (cameBackFromAuth) showError(error);
-      });
+      .catch(showError);
 
     document.getElementById("sign-out").addEventListener("click", function (event) {
       event.preventDefault();
@@ -215,7 +183,6 @@
     }
 
     function showSummary(data) {
-      document.getElementById("signed-out").hidden = true;
       document.getElementById("record").hidden = false;
       var patient = data.patient;
       document.getElementById("identity").textContent = [
