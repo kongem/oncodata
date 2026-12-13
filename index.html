@@ -86,7 +86,7 @@
     <section id="record" hidden>
       <div class="page-heading">
         <div><div class="eyebrow">Personal health information</div><h1>My Health Record</h1></div>
-        <a href="./" id="sign-out">Sign out</a>
+        <a href="./launch.html" id="sign-out">Sign out</a>
       </div>
       <section class="identity-panel" aria-label="Patient identity">
         <div class="identity-avatar" aria-hidden="true">✳</div>
@@ -132,16 +132,22 @@
   <script>
     var summary = null;
 
-    // This page is the authenticated patient-record view; start the SMART session directly.
-    FHIR.oauth2.ready()
-      .then(loadSummary)
-      .then(showSummary)
-      .catch(showError);
+    // The record page is also the OAuth callback. If it is opened directly
+    // (without the SMART launch state), send the patient through sign-in first.
+    var oauthParams = new URLSearchParams(window.location.search);
+    if (!oauthParams.has("state")) {
+      window.location.replace("./launch.html" + window.location.search + window.location.hash);
+    } else {
+      FHIR.oauth2.ready()
+        .then(loadSummary)
+        .then(showSummary)
+        .catch(showError);
+    }
 
     document.getElementById("sign-out").addEventListener("click", function (event) {
       event.preventDefault();
       sessionStorage.clear();
-      location.href = "./";
+      location.href = "./launch.html";
     });
 
     document.getElementById("share").addEventListener("click", function () {
