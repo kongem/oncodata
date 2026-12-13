@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="title desc">
+  <title id="title">radResource</title>
+  <desc id="desc">A precision beam and radiotherapy target mark above the radResource wordmark.</desc>
+  <defs>
+    <linearGradient id="beam" x1="120" y1="0" x2="520" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#20C5DF"/>
+      <stop offset="1" stop-color="#0878A5"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M126 142C163 66 235 26 320 26s157 40 194 116" stroke="#12243A" stroke-width="13"/>
+    <path d="M164 144c35-48 88-75 156-75s121 27 156 75" stroke="url(#beam)" stroke-width="11"/>
+    <path d="M320 32v116" stroke="url(#beam)" stroke-width="10"/>
+    <path d="M296 151h48" stroke="#20C5DF" stroke-width="8"/>
+    <ellipse cx="320" cy="166" rx="65" ry="14" stroke="#0878A5" stroke-width="9"/>
+    <ellipse cx="320" cy="166" rx="37" ry="7" stroke="#20C5DF" stroke-width="5"/>
+  </g>
+  <circle cx="320" cy="31" r="8" fill="#20C5DF"/>
+  <text x="320" y="258" text-anchor="middle" fill="#12243A" font-family="Inter, Avenir Next, Helvetica, Arial, sans-serif" font-size="65" font-weight="750" letter-spacing="-3">radResource</text>
+  <path d="M226 279h188" stroke="#20C5DF" stroke-width="4" stroke-linecap="round"/>
+</svg>
