@@ -26,6 +26,16 @@
     .topbar-note{color:#a9e8f0;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
     main{width:min(1440px,calc(100% - 48px));margin:0 auto;padding:34px 0 56px}
     #signed-out{min-height:calc(100vh - 140px);max-width:780px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 55px rgba(18,36,58,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 32px}
+    #signed-out[hidden]{display:none}
+    .hero-logo{display:block;width:min(100%,470px);height:auto;margin:0 auto 25px}
+    .hero-kicker{margin:0 0 12px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .hero-copy{max-width:480px;margin:0 0 27px;color:var(--muted);font-size:15px}
+    .signin-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+    .signin-actions a{display:inline-block;text-decoration:none;font-weight:700;padding:11px 23px;border-radius:999px}
+    .signin-actions li:first-child a{background:var(--orange);color:white}
+    .signin-actions li:last-child a{border:1px solid var(--line);background:white;color:var(--navy)}
+    .signin-actions ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+    #signed-out{min-height:calc(100vh - 140px);max-width:780px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 55px rgba(18,36,58,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 32px}
     .hero-logo{display:block;width:min(100%,470px);height:auto;margin:0 auto 25px}
     .hero-kicker{margin:0 0 12px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
     .hero-copy{max-width:480px;margin:0 0 27px;color:var(--muted);font-size:15px}
@@ -72,6 +82,8 @@
     @media(max-width:760px){
       .topbar-inner,main{width:calc(100% - 28px)}
       main{padding-top:20px}
+      #signed-out{min-height:calc(100vh - 100px);padding:36px 20px;border-radius:18px}
+      .hero-logo{width:min(100%,360px)}
       #signed-out{min-height:calc(100vh - 100px);padding:36px 20px;border-radius:18px}
       .hero-logo{width:min(100%,360px)}
       .clinical-grid{grid-template-columns:1fr}
