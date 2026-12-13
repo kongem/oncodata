@@ -157,6 +157,12 @@
     var cameBackFromAuth = params.has("code") || params.has("error") || params.has("state");
     var summary = null;
 
+    // Hide the signed-out landing page immediately on an OAuth return so patients do not see sign-in and health-check links while their record loads.
+    if (cameBackFromAuth) {
+      document.getElementById("signed-out").hidden = true;
+      document.body.classList.add("auth-return");
+    }
+
     FHIR.oauth2.ready()
       .then(loadSummary)
       .then(showSummary)
