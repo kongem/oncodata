@@ -94,17 +94,6 @@
     </div>
   </header>
   <main>
-    <section id="signed-out">
-      <img class="hero-logo" src="./radresource-logo.svg" alt="radResource — precision health information">
-      <p class="hero-kicker">Radiation therapy · Connected care</p>
-      <p class="hero-copy">Your health information, organized into one clear view. Sign in securely to access your patient summary.</p>
-      <div class="signin-actions">
-        <ul>
-          <li><a href="./launch.html">Sign in</a></li>
-          <li><a href="./health.html">Health check</a></li>
-        </ul>
-      </div>
-    </section>
     <section id="record" hidden>
       <div class="page-heading">
         <div><div class="eyebrow">Personal health information</div><h1>My health record</h1></div>
@@ -153,22 +142,13 @@
     <p id="error" class="error" hidden></p>
   </main>
   <script>
-    var params = new URLSearchParams(location.search);
-    var cameBackFromAuth = params.has("code") || params.has("error") || params.has("state");
     var summary = null;
 
-    // Hide the signed-out landing page immediately on an OAuth return so patients do not see sign-in and health-check links while their record loads.
-    if (cameBackFromAuth) {
-      document.getElementById("signed-out").hidden = true;
-      document.body.classList.add("auth-return");
-    }
-
+    // This page is the authenticated patient-record view; start the SMART session directly.
     FHIR.oauth2.ready()
       .then(loadSummary)
       .then(showSummary)
-      .catch(function (error) {
-        if (cameBackFromAuth) showError(error);
-      });
+      .catch(showError);
 
     document.getElementById("sign-out").addEventListener("click", function (event) {
       event.preventDefault();
@@ -215,7 +195,6 @@
     }
 
     function showSummary(data) {
-      document.getElementById("signed-out").hidden = true;
       document.getElementById("record").hidden = false;
       var patient = data.patient;
       document.getElementById("identity").textContent = [
