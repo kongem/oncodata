@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>radResource | Patient health record</title>
+  <title>radResource | Patient Health Record</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
@@ -90,21 +90,21 @@
   <header class="topbar">
     <div class="topbar-inner">
       <img class="topbar-brand" src="./radresource-logo.svg" alt="radResource">
-      <span class="topbar-note">Patient health record</span>
+      <span class="topbar-note">Patient Health Record</span>
     </div>
   </header>
   <main>
     <section id="record" hidden>
       <div class="page-heading">
-        <div><div class="eyebrow">Personal health information</div><h1>My health record</h1></div>
+        <div><div class="eyebrow">Personal health information</div><h1>My Health Record</h1></div>
         <a href="./" id="sign-out">Sign out</a>
       </div>
       <section class="identity-panel" aria-label="Patient identity">
         <div class="identity-avatar" aria-hidden="true">✳</div>
-        <div><div class="identity-label">Patient identity</div><p id="identity"></p></div>
+        <div><div class="identity-label">Patient Identity</div><p id="identity"></p></div>
       </section>
       <div class="section-heading">
-        <div><div class="eyebrow">Clinical overview</div><h2>Recent patient summary</h2><p>Recent information is shown first. Expand a section to view the full history.</p></div>
+        <div><div class="eyebrow">Clinical Overview</div><h2>Recent Patient Summary</h2><p>Recent information is shown first. Expand a section to view the full history.</p></div>
         <span class="date-chip">◷ &nbsp;Last 6 months</span>
       </div>
       <div class="clinical-grid">
@@ -130,11 +130,10 @@
         </section>
       </div>
       <section class="share-card" aria-labelledby="share-heading">
-        <div class="eyebrow" style="color:#8ed9e7">Secure sharing</div><h2 id="share-heading">SMART Health Link</h2>
+        <h2 id="share-heading">SMART Health Link</h2>
         <p>Generate a shareable link to your encrypted patient summary.</p>
         <p><button id="share" type="button">Create health link</button></p>
         <p id="share-status" role="status" class="muted"></p>
-        <label for="share-link">Your health link</label>
         <textarea id="share-link" hidden readonly></textarea>
         <div id="qr" aria-label="QR code for the SMART Health Link"></div>
       </section>
