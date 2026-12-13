@@ -3,14 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sign in | SMART Patient App</title>
+  <title>Sign in | radResource</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f4f7fa;color:#192a3d;font:14px/1.55 Inter,"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif}
+    main{width:min(100%,560px);padding:42px 34px;text-align:center;background:#fff;border:1px solid #dce4ec;border-radius:22px;box-shadow:0 18px 55px rgba(18,36,58,.07)}
+    img{display:block;width:min(100%,360px);height:auto;margin:0 auto 24px}
+    h1{margin:0 0 8px;color:#12243a;font-size:23px;letter-spacing:-.04em}
+    p{margin:0;color:#657487}
+    #error{margin-top:16px;color:#a12a2a}
+    @media(max-width:520px){main{padding:32px 22px}}
+  </style>
 </head>
 <body>
   <main>
-    <h1>Starting patient sign-in…</h1>
-    <p>You are leaving this page for the SMART sandbox. Sign in there as the patient, then the sandbox sends you back here.</p>
-    <p id="error"></p>
+    <img src="./radresource-logo.svg" alt="radResource">
+    <h1>Secure patient sign-in</h1>
+    <p>Connecting you to the SMART sandbox. Sign in there as the patient, then you will return to your radResource health record.</p>
+    <p id="error" role="alert"></p>
   </main>
   <script>
     // Patient standalone against the SMART Health IT R4 sandbox.
