@@ -377,13 +377,13 @@
       var radiationCourse={resourceType:"Procedure",id:"gbm-radiation-course",meta:{profile:["http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-radiotherapy-course-summary"]},
         identifier:[{system:"https://radresource.example/demo/radiotherapy-course",value:"GBM-RT-COURSE-001"}],
         status:"in-progress",
-        category:{coding:[{system:"http://snomed.info/sct",code:"152198000",display:"Radiotherapy (procedure)"}]},
+        category:{coding:[{system:"http://snomed.info/sct",code:"1287742003",display:"Radiotherapy (procedure)"}]},
         code:{coding:[{system:"http://snomed.info/sct",code:"1217123003",display:"Radiotherapy course of treatment"}],text:"Radiotherapy course of treatment"},
         subject:{reference:"Patient/synthetic-gbm-001"},
         basedOn:[{reference:"ServiceRequest/gbm-radiation-order"}],
         reasonReference:[{reference:"Condition/gbm-diagnosis"}],
         bodySite:[{text:"Right temporal lobe tumour bed"}],
-        performedPeriod:{start:dateOffset(-7),end:dateOffset(-1)},
+        performedPeriod:{start:dateOffset(-5),end:dateOffset(-1)},
         extension:[
           {url:"http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-radiotherapy-sessions",valueUnsignedInt:5},
           {url:"http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-radiotherapy-dose-delivered-to-volume",extension:[
