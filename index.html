@@ -402,12 +402,6 @@
     var systemicTerms = /chemotherap|temozolomide|antineoplastic|immunotherap|targeted therap|paclitaxel|docetaxel|carboplatin|cisplatin|oxaliplatin|doxorubicin|cyclophosphamide|etoposide|gemcitabine|capecitabine|fluorouracil|5-fu|pembrolizumab|nivolumab|trastuzumab|rituximab|bevacizumab|osimertinib|letrozole|tamoxifen/i;
     var supportiveMedicationTerms = /dexamethasone|levetiracetam|keppra|olanzapine|temozolomide/i;
 
-    // Render the demo only after oncology terminology patterns have initialized.
-    // The demo route bypasses SMART authentication, so its data is created locally.
-    if (isGlioblastomaDemo) {
-      showSummary(createGlioblastomaDemo());
-    }
-
     function renderOncology(data) {
       var radiationProcedures = data.procedures.filter(function (item) {
         return matches(radiationTerms, [codeText(item.code), codeText(item.category), item.status, item.note && item.note.map(function (n) { return n.text; }).join(" ")]);
@@ -770,6 +764,13 @@
       node.hidden = false;
       node.textContent = (error && error.message) || String(error);
     }
+    // Render only after all tab handlers and section state have initialized.
+    // Calling showSummary earlier caused fillList to access sectionContent before
+    // its initialization, aborting rendering and preventing tab listeners below it.
+    if (isGlioblastomaDemo) {
+      showSummary(createGlioblastomaDemo());
+    }
+
   </script>
 </body>
 </html>
