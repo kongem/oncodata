@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 250" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 250" role="img" aria-labelledby="title desc">
   <title id="title">Oncodata</title>
   <desc id="desc">Oncodata — Oncology data, seamlessly connected.</desc>
   <defs>
@@ -13,5 +13,5 @@
   <path d="M47 173 C91 128 151 91 226 82" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
   <text x="250" y="160" fill="#0B1F44" font-family="Inter, Avenir Next, Segoe UI, Arial, sans-serif" font-size="132" font-weight="650" letter-spacing="-7">Onco</text>
   <text x="565" y="160" fill="#06B6D4" font-family="Inter, Avenir Next, Segoe UI, Arial, sans-serif" font-size="132" font-weight="650" letter-spacing="-7">data</text>
-  <text x="250" y="211" fill="#354D70" font-family="Inter, Avenir Next, Segoe UI, Arial, sans-serif" font-size="27" font-weight="450" letter-spacing="3.2">Oncology data, seamlessly connected.</text>
+  <text x="250" y="211" fill="#354D70" font-family="Inter, Avenir Next, Segoe UI, Arial, sans-serif" font-size="27" font-weight="450" letter-spacing="3.2">ONCOLOGY DATA, SEAMLESSLY CONNECTED.</text>
 </svg>
