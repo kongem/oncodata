@@ -31,8 +31,6 @@
     .hero-kicker{margin:0 0 12px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
     .hero-copy{max-width:480px;margin:0 0 27px;color:var(--muted);font-size:15px}
     .demo-link{display:inline-block;margin-top:14px;color:var(--blue);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-    .demo-banner{margin:0 0 18px;padding:11px 15px;border:1px solid #f0c98e;border-radius:10px;background:#fff8e9;color:#80500d;font-size:12px;font-weight:700}
-    .demo-banner[hidden]{display:none}
     .signin-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
     .signin-actions a{display:inline-block;text-decoration:none;font-weight:700;padding:11px 23px;border-radius:999px}
     .signin-actions li a{background:var(--orange);color:white}
@@ -142,7 +140,6 @@
         </div>
       </div>
       <section class="identity-panel" aria-label="Patient identity">
-        <div class="demo-banner" id="demo-banner" hidden>Sample GBM Patient</div>
         <div class="identity-avatar" aria-hidden="true">✳</div>
         <div><div class="identity-label">Patient Demographics</div><p id="identity"></p></div>
       </section>
@@ -257,7 +254,6 @@
     if (isGlioblastomaDemo) {
       document.getElementById("signed-out").hidden = true;
       document.getElementById("share").hidden = true;
-      document.getElementById("demo-banner").hidden = false;
     } else if (cameBackFromAuth) {
       document.getElementById("signed-out").hidden = true;
       FHIR.oauth2.ready()
