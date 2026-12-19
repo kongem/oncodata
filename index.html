@@ -73,12 +73,24 @@
     .item-name{display:block;color:#23364b;font-size:13px;font-weight:700}
     .item-meta{display:block;margin-top:3px;color:var(--muted);font-size:10.5px}
     .empty{grid-column:1/-1;color:var(--muted);font-size:12px;font-style:italic}
-    .share-card{margin-top:18px;padding:20px 22px;border-radius:15px;background:var(--navy);color:white}
-    .share-card h2{color:white}
-    .share-card p{color:#d4e0eb;font-size:12px}
-    .share-card textarea{width:100%;min-height:70px;padding:10px;border:1px solid #60738a;border-radius:8px;background:#f8fafc;color:var(--ink)}
-    .share-card label{font-size:11px;color:#b8d0df}
-    #qr{display:none;width:fit-content;margin-top:12px;padding:12px;background:white;border-radius:10px}
+    .page-actions{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+    #share{padding:9px 16px;font-size:12px}
+    #sign-out{font-size:12px;font-weight:650}
+    .share-modal[hidden]{display:none}
+    .share-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(8,20,34,.68);backdrop-filter:blur(4px)}
+    .share-dialog{position:relative;width:min(100%,540px);max-height:calc(100vh - 40px);overflow:auto;padding:25px;border-radius:18px;background:var(--navy);color:white;box-shadow:0 24px 80px rgba(0,0,0,.3)}
+    .share-dialog h2{color:white;font-size:20px}
+    .share-dialog p{color:#d4e0eb;font-size:13px}
+    .share-close{position:absolute;top:14px;right:14px;width:34px;height:34px;padding:0;background:transparent;border:1px solid #60738a;color:white;font-size:20px;line-height:1}
+    .share-close:hover{background:#29415a}
+    #share-link{display:block;width:100%;min-height:76px;margin-top:15px;padding:11px;border:1px solid #60738a;border-radius:9px;background:#f8fafc;color:var(--ink);font-size:12px;overflow-wrap:anywhere}
+    #qr{display:none;width:fit-content;margin:16px auto 0;padding:12px;background:white;border-radius:10px}
+    .share-modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}
+    .share-secondary{background:transparent;border:1px solid #7890a6;color:white}
+    .share-secondary:hover{background:#29415a}
+    #share-status{min-height:20px;margin:12px 0 0;color:#cce8ef;font-size:12px}
+    body.modal-open{overflow:hidden}
+    @media(max-width:520px){.share-dialog{padding:22px 17px}.page-heading{width:100%}.page-actions{align-items:flex-start}}
     .error{margin:16px 0;padding:12px 15px;border-left:4px solid #c52d35;border-radius:5px;background:#fff1f1;color:#92252a}
     .muted{color:var(--muted)}
     @media(max-width:760px){
@@ -122,7 +134,10 @@
     <section id="record" hidden>
       <div class="page-heading">
         <div><div class="eyebrow">Personal health information</div><h1>My Health Record</h1></div>
-        <a href="./" id="sign-out">Sign out</a>
+        <div class="page-actions">
+          <button id="share" type="button">Create Health Link</button>
+          <a href="./" id="sign-out">Sign out</a>
+        </div>
       </div>
       <section class="identity-panel" aria-label="Patient identity">
         <div class="identity-avatar" aria-hidden="true">✳</div>
@@ -159,14 +174,7 @@
           <ul class="clinical-list" id="results"></ul>
         </section>
       </div>
-      <section class="share-card" aria-labelledby="share-heading">
-        <div class="eyebrow" style="color:#8ed9e7"></div><h2 id="share-heading">SMART Health Link</h2>
-        <p>Generate a shareable link to your encrypted patient summary.</p>
-        <p><button id="share" type="button">Create health link</button></p>
-        <p id="share-status" role="status" class="muted"></p>
-        <textarea id="share-link" hidden readonly></textarea>
-        <div id="qr" aria-label="QR code for the SMART Health Link"></div>
-      </section>
+
       </section>
       <section class="tab-panel" id="oncology-panel" role="tabpanel" aria-labelledby="oncology-tab" hidden>
         <div class="section-heading">
@@ -202,6 +210,21 @@
         </div>
         <p class="status-note" id="oncology-status">Loading oncology-related FHIR records…</p>
       </section>
+      <div class="share-modal" id="share-modal" hidden>
+        <section class="share-dialog" role="dialog" aria-modal="true" aria-labelledby="share-heading" aria-describedby="share-description">
+          <button class="share-close" id="share-close" type="button" aria-label="Close health link dialog">×</button>
+          <div class="eyebrow" style="color:#8ed9e7">Secure sharing</div>
+          <h2 id="share-heading">SMART Health Link</h2>
+          <p id="share-description">Generate a shareable link to your encrypted patient summary. Scan the QR code or copy the link below.</p>
+          <p id="share-status" role="status" aria-live="polite">Preparing your secure link…</p>
+          <textarea id="share-link" hidden readonly aria-label="SMART Health Link URL"></textarea>
+          <div id="qr" aria-label="QR code for the SMART Health Link"></div>
+          <div class="share-modal-actions">
+            <button class="share-secondary" id="share-close-bottom" type="button">Close</button>
+            <button id="copy-share-link" type="button" disabled>Copy Link</button>
+          </div>
+        </section>
+      </div>
     </section>
     <p id="error" class="error" hidden></p>
   </main>
@@ -227,9 +250,42 @@
     });
 
     document.getElementById("share").addEventListener("click", function () {
+      var modal = document.getElementById("share-modal");
+      modal.hidden = false;
+      document.body.classList.add("modal-open");
+      document.getElementById("share-link").hidden = true;
+      document.getElementById("qr").style.display = "none";
+      document.getElementById("copy-share-link").disabled = true;
+      document.getElementById("share-status").textContent = "Preparing your secure link…";
+      document.getElementById("share-close").focus();
       createHealthLink(summary).catch(function (error) {
         document.getElementById("share-status").textContent = error.message || String(error);
       });
+    });
+
+    function closeShareModal() {
+      document.getElementById("share-modal").hidden = true;
+      document.body.classList.remove("modal-open");
+      document.getElementById("share").focus();
+    }
+    document.getElementById("share-close").addEventListener("click", closeShareModal);
+    document.getElementById("share-close-bottom").addEventListener("click", closeShareModal);
+    document.getElementById("share-modal").addEventListener("click", function (event) {
+      if (event.target === this) closeShareModal();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !document.getElementById("share-modal").hidden) closeShareModal();
+    });
+    document.getElementById("copy-share-link").addEventListener("click", async function () {
+      var link = document.getElementById("share-link").value;
+      try {
+        await navigator.clipboard.writeText(link);
+        document.getElementById("share-status").textContent = "Link copied to clipboard.";
+      } catch (error) {
+        document.getElementById("share-link").focus();
+        document.getElementById("share-link").select();
+        document.getElementById("share-status").textContent = "Select and copy the link above.";
+      }
     });
 
     // The sandbox does not implement Patient/$summary. These reads are the
@@ -528,7 +584,8 @@
       box.hidden = false;
       box.value = viewer;
       await drawQr(viewer);
-      status.textContent = "Scan this code, or copy the link.";
+      document.getElementById("copy-share-link").disabled = false;
+      status.textContent = "Your encrypted health link is ready. Scan the QR code or copy the link.";
     }
 
     function drawQr(text) {
