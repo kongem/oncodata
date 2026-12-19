@@ -40,6 +40,27 @@
     .record-tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
     .tab-panel[hidden]{display:none}
     .oncology-intro{margin:0 0 16px;color:var(--muted);font-size:12px}
+
+    .treatment-list{display:grid;grid-template-columns:1fr!important;gap:0}
+    .treatment-list li{list-style:none;padding:18px 20px;border-bottom:1px solid #edf1f5!important}
+    .treatment-list li:last-child{border-bottom:0!important}
+    .treatment-card{display:grid;gap:12px}
+    .treatment-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+    .treatment-name{font-size:15px;font-weight:750;color:var(--navy);letter-spacing:-.02em}
+    .treatment-subtitle{font-size:11px;color:var(--muted);margin-top:3px}
+    .treatment-status{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#eaf8fb;color:#176b85;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+    .treatment-status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+    .progress-track{height:10px;border-radius:99px;background:#e8eef3;overflow:hidden}
+    .progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .3s ease}
+    .progress-caption{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px}
+    .treatment-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .treatment-metric{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fbfdfe}
+    .treatment-metric strong{display:block;color:var(--navy);font-size:14px}
+    .treatment-metric span{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+    .treatment-instructions{padding:10px 12px;border-radius:9px;background:#f5f8fb;color:#526477;font-size:11px;line-height:1.55}
+    .treatment-date{font-size:10px;color:var(--muted)}
+    @media(max-width:520px){.treatment-metrics{grid-template-columns:1fr 1fr}.treatment-top{gap:8px}}
+
     .oncology-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}
     .oncology-grid .clinical-card.wide{grid-column:1/-1}
     .clinical-card .clinical-list{grid-template-columns:1fr}
@@ -182,11 +203,11 @@
         <div class="oncology-grid">
           <section class="clinical-card wide" aria-labelledby="radiation-heading">
             <div class="card-head"><div class="card-title"><span class="accent"></span><h2 id="radiation-heading">Radiation Treatments</h2><span class="count" id="radiation-count"></span></div></div>
-            <ul class="clinical-list" id="radiation-treatments"></ul>
+            <ul class="clinical-list treatment-list" id="radiation-treatments"></ul>
           </section>
           <section class="clinical-card wide" aria-labelledby="chemo-heading">
             <div class="card-head"><div class="card-title"><span class="accent"></span><h2 id="chemo-heading">Chemotherapy &amp; Systemic Treatments</h2><span class="count" id="chemo-count"></span></div></div>
-            <ul class="clinical-list" id="chemo-treatments"></ul>
+            <ul class="clinical-list treatment-list" id="chemo-treatments"></ul>
           </section>
           <section class="clinical-card" aria-labelledby="onc-problems-heading">
             <div class="card-head"><div class="card-title"><span class="accent"></span><h2 id="onc-problems-heading">Oncology Problems</h2><span class="count" id="onc-problems-count"></span></div></div>
@@ -440,26 +461,16 @@
       var radiationOrders = data.serviceRequests.filter(function (item) {
         return matches(radiationTerms, [codeText(item.code), item.intent, item.status, item.category && item.category.map(codeText).join(" ")]);
       });
-      // The ServiceRequest is the prescription; the Procedure is the single
-      // delivered-course summary. Display only the Procedure to avoid duplication.
-      var radiation = radiationProcedures.map(function (item) {
-        var noteText = item.note && item.note.map(function (n) { return n.text; }).join(" ");
-        var delivered = noteText && /5 of 30 prescribed fractions completed\. Dose delivered: 10 Gy/.test(noteText);
-        return { resource: item, title: codeText(item.code) || "Radiotherapy course",
-          detail: delivered ? "Delivered: 5/30 fractions · 10 Gy of 60 Gy · 25 fractions remaining · In progress" : (item.status ? "Status: " + item.status : "Delivered treatment summary") };
-      });
+      renderRadiationCards("radiation-treatments", radiationProcedures, radiationOrders);
 
       var chemoMeds = data.medicationAdministrations.concat(data.medications).filter(function (item) {
-        return matches(systemicTerms, [medicationName(item), codeText(item.category), item.status, item.dosage && item.dosage.text]);
+        return matches(systemicTerms, [medicationName(item), codeText(item.category), item.status, item.dosage && item.dosage.text,
+          item.dosageInstruction && item.dosageInstruction.map(function (d) { return d.text; }).join(" ")]);
       });
       var chemoOrders = data.serviceRequests.filter(function (item) {
         return matches(systemicTerms, [codeText(item.code), item.intent, item.status, item.category && item.category.map(codeText).join(" ")]);
       });
-      var chemo = chemoMeds.map(function (item) {
-        return { resource: item, title: medicationName(item), detail: (item.dosageInstruction && item.dosageInstruction[0] && item.dosageInstruction[0].text) || (item.status ? "Status: " + item.status : "Medication record") };
-      }).concat(chemoOrders.map(function (item) {
-        return { resource: item, title: codeText(item.code) || "Systemic therapy order", detail: item.status ? "Order status: " + item.status : "Service request" };
-      }));
+      renderChemotherapyCards("chemo-treatments", chemoMeds, chemoOrders);
 
       var oncologyProblems = data.problems.filter(function (item) {
         var code = item.code && item.code.coding || [];
@@ -477,8 +488,6 @@
         return { resource: item, title: value || codeText(item.code) || "Oncology result", detail: item.status ? "Status: " + item.status : "" };
       });
 
-      renderOncologyList("radiation-treatments", radiation);
-      renderOncologyList("chemo-treatments", chemo);
       renderOncologyList("oncology-problems", oncologyProblems);
       renderOncologyList("oncology-allergies", data.allergies.map(function (item) {
         return { resource: item, title: codeText(item.code) || "Allergy", detail: item.clinicalStatus ? "Clinical status: " + codeText(item.clinicalStatus) : (item.verificationStatus ? "Verification: " + codeText(item.verificationStatus) : "") };
@@ -490,10 +499,135 @@
         return { resource: item, title: medicationName(item), detail: item.status ? "Status: " + item.status : "Medication record" };
       }));
       renderOncologyList("oncology-results", oncologyResults);
-      var total = radiation.length + chemo.length + oncologyProblems.length + data.allergies.length + oncologyMeds.length + oncologyResults.length;
+      var total = radiationProcedures.length + chemoMeds.length + chemoOrders.length + oncologyProblems.length + data.allergies.length + oncologyMeds.length + oncologyResults.length;
       document.getElementById("oncology-status").textContent = total
         ? "Showing " + total + " oncology-related entries and all available allergy records. Classification is based on the coded concepts and descriptions returned by the FHIR server."
         : "No matching oncology records were returned by the connected FHIR server. This may mean the sandbox has no oncology data, or that the server does not expose these resource types.";
+    }
+
+    function resourceNotes(resource) {
+      return (resource.note || []).map(function (note) { return note.text || ""; }).join(" ");
+    }
+
+    function extensionValue(resource, urlPart) {
+      var found = (resource.extension || []).filter(function (ext) { return ext.url && ext.url.indexOf(urlPart) !== -1; })[0];
+      if (!found) return null;
+      if (found.valueUnsignedInt != null) return Number(found.valueUnsignedInt);
+      if (found.valueInteger != null) return Number(found.valueInteger);
+      if (found.valueQuantity && found.valueQuantity.value != null) return Number(found.valueQuantity.value);
+      return null;
+    }
+
+    function radiationProgress(procedure, order) {
+      var note = resourceNotes(procedure);
+      var orderText = codeText(order && order.code) + " " + resourceNotes(order || {});
+      var prescribedFractions = Number((orderText.match(/(\\d+)\\s+fractions?/i) || [])[1]) || 0;
+      var prescribedGy = Number((orderText.match(/(\\d+(?:\\.\\d+)?)\\s*Gy/i) || [])[1]) || 0;
+      var deliveredFractions = extensionValue(procedure, "mcode-radiotherapy-sessions");
+      var doseExtension = (procedure.extension || []).filter(function (ext) { return ext.url && ext.url.indexOf("mcode-radiotherapy-dose-delivered-to-volume") !== -1; })[0];
+      if (doseExtension && doseExtension.extension) {
+        doseExtension.extension.forEach(function (part) {
+          if (part.url === "totalDoseDelivered" && part.valueQuantity) {
+            var value = Number(part.valueQuantity.value);
+            var unit = part.valueQuantity.code || part.valueQuantity.unit || "";
+            if (unit.toLowerCase() === "cgy") prescribedGy = prescribedGy || 0;
+            if (unit.toLowerCase() === "cgy") procedure._displayDeliveredGy = value / 100;
+            else if (unit.toLowerCase() === "gy") procedure._displayDeliveredGy = value;
+          }
+          if (part.url === "fractionsDelivered" && part.valueUnsignedInt != null) deliveredFractions = Number(part.valueUnsignedInt);
+        });
+      }
+      var deliveredGy = procedure._displayDeliveredGy;
+      var fractionMatch = note.match(/(\\d+)\\s+of\\s+(\\d+)\\s+prescribed fractions? completed/i);
+      var doseMatch = note.match(/Dose delivered:\\s*(\\d+(?:\\.\\d+)?)\\s*Gy/i);
+      if (!deliveredFractions && fractionMatch) deliveredFractions = Number(fractionMatch[1]);
+      if (!prescribedFractions && fractionMatch) prescribedFractions = Number(fractionMatch[2]);
+      if (deliveredGy == null && doseMatch) deliveredGy = Number(doseMatch[1]);
+      var totalDoseMatch = orderText.match(/(\\d+(?:\\.\\d+)?)\\s*Gy/i);
+      if (!prescribedGy && totalDoseMatch) prescribedGy = Number(totalDoseMatch[1]);
+      if (deliveredGy == null && deliveredFractions && prescribedFractions && prescribedGy) deliveredGy = prescribedGy * deliveredFractions / prescribedFractions;
+      var percent = prescribedFractions && deliveredFractions != null ? deliveredFractions / prescribedFractions * 100
+        : (prescribedGy && deliveredGy != null ? deliveredGy / prescribedGy * 100 : null);
+      return { deliveredFractions:deliveredFractions, prescribedFractions:prescribedFractions, deliveredGy:deliveredGy,
+        prescribedGy:prescribedGy, percent:percent == null ? null : Math.max(0,Math.min(100,percent)) };
+    }
+
+    function renderRadiationCards(id, procedures, orders) {
+      var list = document.getElementById(id);
+      var count = document.getElementById("radiation-count");
+      list.textContent = "";
+      count.textContent = procedures.length + (procedures.length === 1 ? " course" : " courses");
+      if (!procedures.length) {
+        var empty = document.createElement("li"); empty.className = "empty";
+        empty.textContent = orders.length ? "A radiation therapy order is available, but no delivered-course progress has been recorded." : "No radiation treatment records found.";
+        list.appendChild(empty); return;
+      }
+      procedures.forEach(function (procedure) {
+        var order = orders.filter(function (candidate) { return (procedure.basedOn || []).some(function (ref) { return ref.reference && ref.reference.indexOf(candidate.id) !== -1; }); })[0] || orders[0];
+        var progress = radiationProgress(procedure, order);
+        var li = document.createElement("li"); var card = document.createElement("div"); card.className = "treatment-card";
+        var top = document.createElement("div"); top.className = "treatment-top";
+        var heading = document.createElement("div");
+        var name = document.createElement("div"); name.className = "treatment-name"; name.textContent = codeText(procedure.code) || "Radiotherapy course";
+        var sub = document.createElement("div"); sub.className = "treatment-subtitle"; sub.textContent = (procedure.bodySite || []).map(function (site) { return site.text || codeText(site); }).filter(Boolean).join(", ") || "Treatment site not recorded";
+        heading.appendChild(name); heading.appendChild(sub); top.appendChild(heading);
+        var status = document.createElement("span"); status.className = "treatment-status"; status.textContent = (procedure.status || "status not recorded").replace(/-/g," "); top.appendChild(status); card.appendChild(top);
+        if (progress.percent != null) {
+          var metrics = document.createElement("div"); metrics.className = "treatment-metrics";
+          [[progress.deliveredFractions != null ? progress.deliveredFractions + (progress.prescribedFractions ? " / " + progress.prescribedFractions : "") : "—","Fractions delivered"],
+           [progress.deliveredGy != null ? progress.deliveredGy + " Gy" : "—","Dose delivered"],
+           [progress.prescribedGy ? progress.prescribedGy + " Gy" : "—","Prescribed dose"]].forEach(function (pair) {
+            var metric = document.createElement("div"); metric.className = "treatment-metric";
+            var strong = document.createElement("strong"); strong.textContent = pair[0]; var label = document.createElement("span"); label.textContent = pair[1];
+            metric.appendChild(strong); metric.appendChild(label); metrics.appendChild(metric);
+          });
+          card.appendChild(metrics);
+          var track = document.createElement("div"); track.className = "progress-track"; track.setAttribute("role","progressbar");
+          track.setAttribute("aria-label","Radiation treatment progress"); track.setAttribute("aria-valuemin","0"); track.setAttribute("aria-valuemax","100");
+          track.setAttribute("aria-valuenow",String(Math.round(progress.percent)));
+          var fill = document.createElement("div"); fill.className = "progress-fill"; fill.style.width = progress.percent + "%"; track.appendChild(fill); card.appendChild(track);
+          var caption = document.createElement("div"); caption.className = "progress-caption";
+          caption.textContent = Math.round(progress.percent) + "% complete" + (progress.deliveredFractions != null && progress.prescribedFractions ? " · " + Math.max(0,progress.prescribedFractions-progress.deliveredFractions) + " fractions remaining" : "");
+          card.appendChild(caption);
+        } else {
+          var unavailable = document.createElement("div"); unavailable.className = "treatment-instructions";
+          unavailable.textContent = "Treatment progress is not available in the returned FHIR records. An order or plan alone is not evidence of delivered treatment.";
+          card.appendChild(unavailable);
+        }
+        var date = resourceDate(procedure); if (date) { var dateNode = document.createElement("div"); dateNode.className = "treatment-date"; dateNode.textContent = "Treatment period: " + formatDisplayDate(date); card.appendChild(dateNode); }
+        li.appendChild(card); list.appendChild(li);
+      });
+    }
+
+    function renderChemotherapyCards(id, medications, orders) {
+      var list = document.getElementById(id);
+      var count = document.getElementById("chemo-count");
+      list.textContent = "";
+      count.textContent = medications.length + orders.length + ((medications.length + orders.length) === 1 ? " treatment" : " treatments");
+      if (!medications.length && !orders.length) {
+        var empty = document.createElement("li"); empty.className = "empty"; empty.textContent = "No chemotherapy or systemic therapy records found."; list.appendChild(empty); return;
+      }
+      medications.forEach(function (medication) {
+        var li = document.createElement("li"); var card = document.createElement("div"); card.className = "treatment-card";
+        var top = document.createElement("div"); top.className = "treatment-top";
+        var heading = document.createElement("div"); var name = document.createElement("div"); name.className = "treatment-name"; name.textContent = medicationName(medication);
+        var date = resourceDate(medication); var sub = document.createElement("div"); sub.className = "treatment-subtitle"; sub.textContent = date ? "Recorded " + formatDisplayDate(date) : "Date not recorded";
+        heading.appendChild(name); heading.appendChild(sub); top.appendChild(heading);
+        var status = document.createElement("span"); status.className = "treatment-status"; status.textContent = (medication.status || "status not recorded").replace(/-/g," "); top.appendChild(status); card.appendChild(top);
+        var dose = medication.dosageInstruction && medication.dosageInstruction[0] && medication.dosageInstruction[0].text;
+        if (!dose && medication.dosage && medication.dosage.text) dose = medication.dosage.text;
+        if (dose) { var instructions = document.createElement("div"); instructions.className = "treatment-instructions"; instructions.textContent = dose; card.appendChild(instructions); }
+        li.appendChild(card); list.appendChild(li);
+      });
+      orders.forEach(function (order) {
+        var li = document.createElement("li"); var card = document.createElement("div"); card.className = "treatment-card";
+        var top = document.createElement("div"); top.className = "treatment-top";
+        var name = document.createElement("div"); name.className = "treatment-name"; name.textContent = codeText(order.code) || "Systemic therapy order";
+        var status = document.createElement("span"); status.className = "treatment-status"; status.textContent = (order.status || "order status not recorded").replace(/-/g," ");
+        top.appendChild(name); top.appendChild(status); card.appendChild(top);
+        var detail = resourceNotes(order); if (detail) { var instructions = document.createElement("div"); instructions.className = "treatment-instructions"; instructions.textContent = detail; card.appendChild(instructions); }
+        li.appendChild(card); list.appendChild(li);
+      });
     }
 
     function matches(pattern, values) {
