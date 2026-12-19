@@ -265,7 +265,7 @@
     }
 
     function search(client, type, patientId) {
-      return client.request(type + "?patient=" + encodeURIComponent(patientId) + "&_count=20")
+      return client.request(type + "?patient=" + encodeURIComponent(patientId) + "&_count=100")
         .then(function (bundle) {
           return ((bundle && bundle.entry) || []).map(function (entry) { return entry.resource; }).filter(Boolean);
         })
@@ -297,9 +297,15 @@
     var systemicTerms = /chemotherap|antineoplastic|immunotherap|targeted therap|paclitaxel|docetaxel|carboplatin|cisplatin|oxaliplatin|doxorubicin|cyclophosphamide|etoposide|gemcitabine|capecitabine|fluorouracil|5-fu|pembrolizumab|nivolumab|trastuzumab|rituximab|bevacizumab|osimertinib|letrozole|tamoxifen/i;
 
     function renderOncology(data) {
-      var radiation = data.procedures.filter(function (item) {
+      var radiationProcedures = data.procedures.filter(function (item) {
         return matches(radiationTerms, [codeText(item.code), codeText(item.category), item.status, item.note && item.note.map(function (n) { return n.text; }).join(" ")]);
-      }).map(function (item) { return { resource: item, title: codeText(item.code) || "Radiation treatment", detail: item.status ? "Status: " + item.status : "" }; });
+      });
+      var radiationOrders = data.serviceRequests.filter(function (item) {
+        return matches(radiationTerms, [codeText(item.code), item.intent, item.status, item.category && item.category.map(codeText).join(" ")]);
+      });
+      var radiation = radiationProcedures.concat(radiationOrders).map(function (item) {
+        return { resource: item, title: codeText(item.code) || "Radiation treatment", detail: item.status ? "Status: " + item.status : "Treatment record" };
+      });
 
       var chemoMeds = data.medicationAdministrations.concat(data.medications).filter(function (item) {
         return matches(systemicTerms, [medicationName(item), codeText(item.category), item.status, item.dosage && item.dosage.text]);
