@@ -27,7 +27,11 @@
     main{width:min(1440px,calc(100% - 48px));margin:0 auto;padding:34px 0 56px}
     #signed-out{min-height:calc(100vh - 140px);max-width:780px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 55px rgba(18,36,58,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 32px}
     #signed-out[hidden]{display:none}
-    .hero-logo{display:block;width:min(100%,470px);height:auto;margin:0 auto 25px}
+    .hero-logo{display:block;width:min(100%,520px);height:auto;margin:0 auto 25px;align-self:center;flex:0 0 auto}
+    #signed-out{align-items:center}
+    #signed-out .hero-logo{object-fit:contain;object-position:center}
+    .identity-avatar{width:54px;height:54px;flex:0 0 54px;border:1px solid #4d6b84;border-radius:50%;display:grid;place-items:center;background:#fff;overflow:hidden}
+    .identity-avatar img{display:block;width:100%;height:100%;object-fit:contain;padding:3px}
     .hero-kicker{margin:0 0 12px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
     .hero-copy{max-width:480px;margin:0 0 27px;color:var(--muted);font-size:15px}
     .demo-link{display:inline-block;margin-top:14px;color:var(--blue);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
@@ -161,7 +165,7 @@
         </div>
       </div>
       <section class="identity-panel" aria-label="Patient identity">
-        <div class="identity-avatar" aria-hidden="true">✳</div>
+        <div class="identity-avatar" aria-hidden="true"><img src="./oncodata-mark.svg" alt=""></div>
         <div><div class="identity-label">Patient Demographics</div><p id="identity"></p></div>
       </section>
       <nav class="record-tabs" aria-label="Health record sections">
