@@ -322,7 +322,7 @@
       var oncologyProblems = data.problems.filter(function (item) {
         var code = item.code && item.code.coding || [];
         return matches(oncologyTerms, [codeText(item.code)]) || code.some(function (coding) {
-          return /^C[0-9]{2}/i.test(coding.code || "") || /icd-o|icd-10/i.test(coding.system || "");
+          return /^(C[0-9]{2}|D0[0-9])/i.test(coding.code || "") || /icd-o/i.test(coding.system || "");
         });
       }).map(function (item) {
         return { resource: item, title: codeText(item.code) || "Oncology diagnosis", detail: item.clinicalStatus ? "Clinical status: " + codeText(item.clinicalStatus) : "" };
