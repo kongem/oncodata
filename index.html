@@ -373,6 +373,7 @@
         subject:{reference:"Patient/synthetic-gbm-001"},reasonReference:[{reference:"Condition/gbm-diagnosis"}],
         occurrencePeriod:{start:dateOffset(-7),end:dateOffset(35)},
         note:[{text:"Synthetic prescription: 2 Gy per fraction, 5 fractions weekly, image-guided IMRT/VMAT. This is the prescribed course, not proof of delivered dose."}]};
+      var radiationVolume={resourceType:"BodyStructure",id:"gbm-radiotherapy-volume",patient:{reference:"Patient/synthetic-gbm-001"},description:"Synthetic right temporal tumour bed clinical target volume",location:{coding:[{system:"http://snomed.info/sct",code:"12738006",display:"Brain structure"}],text:"Right temporal lobe tumour bed"}};
       var radiationCourse={resourceType:"Procedure",id:"gbm-radiation-course",meta:{profile:["http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-radiotherapy-course-summary"]},
         identifier:[{system:"https://radresource.example/demo/radiotherapy-course",value:"GBM-RT-COURSE-001"}],
         status:"in-progress",
@@ -385,6 +386,11 @@
         performedPeriod:{start:dateOffset(-7),end:dateOffset(-1)},
         extension:[
           {url:"http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-radiotherapy-sessions",valueUnsignedInt:5},
+          {url:"http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-radiotherapy-dose-delivered-to-volume",extension:[
+            {url:"volume",valueReference:{reference:"BodyStructure/gbm-radiotherapy-volume",display:"Right temporal lobe tumour bed"}},
+            {url:"totalDoseDelivered",valueQuantity:{value:1000,unit:"cGy",system:"http://unitsofmeasure.org",code:"cGy"}},
+            {url:"fractionsDelivered",valueUnsignedInt:5}
+          ]},
           {url:"http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-procedure-intent",valueCodeableConcept:{coding:[{system:"http://snomed.info/sct",code:"373808002",display:"Curative intent"}]}}
         ],
         note:[{text:"Synthetic delivered-treatment summary: 5 of 30 prescribed fractions completed. Dose delivered: 10 Gy (2 Gy × 5 fractions). Prescribed course: 60 Gy in 30 fractions. Remaining: 25 fractions / 50 Gy. Delivery dates and dose are illustrative; fraction-level treatment records and DICOM RT records are not represented in this summary resource."}]};
@@ -410,7 +416,7 @@
       ];
       var pathology={resourceType:"DiagnosticReport",id:"gbm-pathology-report",status:"final",code:{text:"Surgical pathology — right temporal tumour resection"},effectiveDateTime:dateOffset(-24),issued:dateOffset(-23),conclusion:"Glioblastoma, IDH-wildtype, CNS WHO grade 4. MGMT promoter methylated. Synthetic pathology result."};
       var mri={resourceType:"DiagnosticReport",id:"gbm-mri-report",status:"final",code:{text:"Post-operative MRI brain with and without contrast"},effectiveDateTime:dateOffset(-18),issued:dateOffset(-18),conclusion:"Expected right temporal resection cavity with small residual enhancement along posterior margin; surrounding vasogenic oedema improved. No acute haemorrhage or hydrocephalus. Synthetic imaging report."};
-      return {patient:patient,problems:[diagnosis,seizure,edema,surgery],allergies:[allergy],medications:meds,immunizations:immunizations,results:labs,procedures:[radiationCourse],serviceRequests:[radiationOrder],medicationAdministrations:[],diagnosticReports:[pathology,mri]};
+      return {patient:patient,problems:[diagnosis,seizure,edema,surgery],allergies:[allergy],medications:meds,immunizations:immunizations,results:labs,procedures:[radiationCourse],serviceRequests:[radiationOrder],bodyStructures:[radiationVolume],medicationAdministrations:[],diagnosticReports:[pathology,mri]};
     }
 
     // Oncology classification uses coded concepts and text as a practical fallback.
