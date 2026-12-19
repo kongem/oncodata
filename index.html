@@ -50,12 +50,12 @@
     .treatment-list li:last-child{border-bottom:0!important}
     .treatment-card{display:grid;gap:12px}
     .treatment-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-    .treatment-name{font-size:15px;font-weight:400;color:var(--navy);letter-spacing:-.02em}
+    .treatment-name{display:block;color:#23364b;font-size:13px;font-weight:700;letter-spacing:normal}
     .treatment-subtitle{font-size:11px;color:var(--muted);margin-top:3px}
     .progress-track{height:10px;border-radius:99px;background:#e8eef3;overflow:hidden}
     .progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .3s ease}
     .progress-caption{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px}
-    .treatment-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .treatment-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
     .treatment-metric{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fbfdfe}
     .treatment-metric strong{display:block;color:var(--navy);font-size:14px}
     .treatment-metric span{display:block;color:var(--muted);font-size:10px;margin-top:2px}
@@ -523,35 +523,37 @@
     function radiationProgress(procedure, order) {
       var note = resourceNotes(procedure);
       var orderText = codeText(order && order.code) + " " + resourceNotes(order || {});
-      var prescribedFractions = Number((orderText.match(/(\\d+)\\s+fractions?/i) || [])[1]) || 0;
-      var prescribedGy = Number((orderText.match(/(\\d+(?:\\.\\d+)?)\\s*Gy/i) || [])[1]) || 0;
+      var prescribedFractions = Number((orderText.match(/(\d+)\s+fractions?/i) || [])[1]) || 0;
+      var prescribedGy = Number((orderText.match(/(\d+(?:\.\d+)?)\s*Gy/i) || [])[1]) || 0;
       var deliveredFractions = extensionValue(procedure, "mcode-radiotherapy-sessions");
+      var deliveredCgy = null;
       var doseExtension = (procedure.extension || []).filter(function (ext) { return ext.url && ext.url.indexOf("mcode-radiotherapy-dose-delivered-to-volume") !== -1; })[0];
       if (doseExtension && doseExtension.extension) {
         doseExtension.extension.forEach(function (part) {
           if (part.url === "totalDoseDelivered" && part.valueQuantity) {
             var value = Number(part.valueQuantity.value);
-            var unit = part.valueQuantity.code || part.valueQuantity.unit || "";
-            if (unit.toLowerCase() === "cgy") prescribedGy = prescribedGy || 0;
-            if (unit.toLowerCase() === "cgy") procedure._displayDeliveredGy = value / 100;
-            else if (unit.toLowerCase() === "gy") procedure._displayDeliveredGy = value;
+            var unit = (part.valueQuantity.code || part.valueQuantity.unit || "").toLowerCase();
+            if (Number.isFinite(value)) deliveredCgy = unit === "gy" ? value * 100 : (unit === "cgy" ? value : null);
           }
           if (part.url === "fractionsDelivered" && part.valueUnsignedInt != null) deliveredFractions = Number(part.valueUnsignedInt);
         });
       }
-      var deliveredGy = procedure._displayDeliveredGy;
-      var fractionMatch = note.match(/(\\d+)\\s+of\\s+(\\d+)\\s+prescribed fractions? completed/i);
-      var doseMatch = note.match(/Dose delivered:\\s*(\\d+(?:\\.\\d+)?)\\s*Gy/i);
-      if (!deliveredFractions && fractionMatch) deliveredFractions = Number(fractionMatch[1]);
+      var fractionMatch = note.match(/(\d+)\s+of\s+(\d+)\s+prescribed fractions? completed/i);
+      var doseMatch = note.match(/Dose delivered:\s*(\d+(?:\.\d+)?)\s*(cGy|Gy)/i);
+      if (deliveredFractions == null && fractionMatch) deliveredFractions = Number(fractionMatch[1]);
       if (!prescribedFractions && fractionMatch) prescribedFractions = Number(fractionMatch[2]);
-      if (deliveredGy == null && doseMatch) deliveredGy = Number(doseMatch[1]);
-      var totalDoseMatch = orderText.match(/(\\d+(?:\\.\\d+)?)\\s*Gy/i);
-      if (!prescribedGy && totalDoseMatch) prescribedGy = Number(totalDoseMatch[1]);
-      if (deliveredGy == null && deliveredFractions && prescribedFractions && prescribedGy) deliveredGy = prescribedGy * deliveredFractions / prescribedFractions;
-      var percent = prescribedFractions && deliveredFractions != null ? deliveredFractions / prescribedFractions * 100
-        : (prescribedGy && deliveredGy != null ? deliveredGy / prescribedGy * 100 : null);
-      return { deliveredFractions:deliveredFractions, prescribedFractions:prescribedFractions, deliveredGy:deliveredGy,
-        prescribedGy:prescribedGy, percent:percent == null ? null : Math.max(0,Math.min(100,percent)) };
+      if (deliveredCgy == null && doseMatch) deliveredCgy = Number(doseMatch[1]) * (doseMatch[2].toLowerCase() === "gy" ? 100 : 1);
+      var totalDoseMatch = orderText.match(/(\d+(?:\.\d+)?)\s*(cGy|Gy)/i);
+      var prescribedCgy = totalDoseMatch ? Number(totalDoseMatch[1]) * (totalDoseMatch[2].toLowerCase() === "gy" ? 100 : 1) : (prescribedGy ? prescribedGy * 100 : null);
+      if (deliveredCgy == null && deliveredFractions != null && prescribedFractions && prescribedCgy != null) {
+        deliveredCgy = prescribedCgy * deliveredFractions / prescribedFractions;
+      }
+      var percent = prescribedFractions && deliveredFractions != null
+        ? deliveredFractions / prescribedFractions * 100
+        : (prescribedCgy && deliveredCgy != null ? deliveredCgy / prescribedCgy * 100 : null);
+      return { deliveredFractions:deliveredFractions, prescribedFractions:prescribedFractions,
+        deliveredCgy:deliveredCgy, prescribedCgy:prescribedCgy,
+        percent:percent == null ? null : Math.max(0,Math.min(100,percent)) };
     }
 
     function renderRadiationCards(id, procedures, orders) {
@@ -576,9 +578,8 @@
         card.appendChild(top);
         if (progress.percent != null) {
           var metrics = document.createElement("div"); metrics.className = "treatment-metrics";
-          [[progress.deliveredFractions != null ? progress.deliveredFractions + (progress.prescribedFractions ? " / " + progress.prescribedFractions : "") : "—","Fractions delivered"],
-           [progress.deliveredGy != null ? progress.deliveredGy + " Gy" : "—","Dose delivered"],
-           [progress.prescribedGy ? progress.prescribedGy + " Gy" : "—","Prescribed dose"]].forEach(function (pair) {
+          [[progress.deliveredFractions != null ? progress.deliveredFractions.toLocaleString() + (progress.prescribedFractions ? " / " + progress.prescribedFractions.toLocaleString() : "") : "—","Fractions delivered"],
+           [progress.deliveredCgy != null ? Math.round(progress.deliveredCgy).toLocaleString() + (progress.prescribedCgy != null ? " / " + Math.round(progress.prescribedCgy).toLocaleString() : "") + " cGy" : "—","Dose delivered / prescribed"]].forEach(function (pair) {
             var metric = document.createElement("div"); metric.className = "treatment-metric";
             var strong = document.createElement("strong"); strong.textContent = pair[0]; var label = document.createElement("span"); label.textContent = pair[1];
             metric.appendChild(strong); metric.appendChild(label); metrics.appendChild(metric);
