@@ -30,6 +30,9 @@
     .hero-logo{display:block;width:min(100%,470px);height:auto;margin:0 auto 25px}
     .hero-kicker{margin:0 0 12px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
     .hero-copy{max-width:480px;margin:0 0 27px;color:var(--muted);font-size:15px}
+    .demo-link{display:inline-block;margin-top:14px;color:var(--blue);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .demo-banner{margin:0 0 18px;padding:11px 15px;border:1px solid #f0c98e;border-radius:10px;background:#fff8e9;color:#80500d;font-size:12px;font-weight:700}
+    .demo-banner[hidden]{display:none}
     .signin-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
     .signin-actions a{display:inline-block;text-decoration:none;font-weight:700;padding:11px 23px;border-radius:999px}
     .signin-actions li:first-child a{background:var(--orange);color:white}
@@ -130,6 +133,7 @@
           <li><a href="./health.html">Health check</a></li>
         </ul>
       </div>
+      <a class="demo-link" href="./?demo=glioblastoma">View synthetic glioblastoma demo patient</a>
     </section>
     <section id="record" hidden>
       <div class="page-heading">
@@ -139,6 +143,7 @@
           <a href="./" id="sign-out">Sign out</a>
         </div>
       </div>
+      <div class="demo-banner" id="demo-banner" hidden>DEMONSTRATION DATA ONLY — Synthetic patient and treatment details. Not real clinical information.</div>
       <section class="identity-panel" aria-label="Patient identity">
         <div class="identity-avatar" aria-hidden="true">✳</div>
         <div><div class="identity-label">Patient Identity</div><p id="identity"></p></div>
@@ -235,7 +240,12 @@
 
     // Only initialize the SMART session after the authorization server returns to this page.
     // A normal visit displays the landing page without attempting an OAuth callback.
-    if (cameBackFromAuth) {
+    if (params.get("demo") === "glioblastoma") {
+      document.getElementById("signed-out").hidden = true;
+      document.getElementById("share").hidden = true;
+      showSummary(createGlioblastomaDemo());
+      document.getElementById("demo-banner").hidden = false;
+    } else if (cameBackFromAuth) {
       document.getElementById("signed-out").hidden = true;
       FHIR.oauth2.ready()
         .then(loadSummary)
@@ -346,11 +356,74 @@
       renderOncology(data);
     }
 
+
+    // Synthetic glioblastoma scenario for UI demonstration only; dates are relative to today.
+    function createGlioblastomaDemo() {
+      function dateOffset(days) {
+        var date = new Date();
+        date.setDate(date.getDate() + days);
+        return date.toISOString().slice(0, 10);
+      }
+      function medication(id, name, detail) {
+        return {
+          resourceType: "MedicationRequest", id: id, status: "active", intent: "order",
+          authoredOn: dateOffset(-7), medicationCodeableConcept: { text: name },
+          dosageInstruction: [{ text: detail }]
+        };
+      }
+      var patient = {
+        resourceType: "Patient", id: "synthetic-gbm-001", active: true,
+        name: [{ use: "official", family: "Sample", given: ["Jordan"] }],
+        gender: "unknown", birthDate: "1970-06-15"
+      };
+      var diagnosis = {
+        resourceType: "Condition", id: "gbm-diagnosis",
+        clinicalStatus: { text: "Active" },
+        code: { coding: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "C71.9", display: "Glioblastoma of brain, unspecified" }], text: "Glioblastoma (GBM), status post resection" },
+        onsetDateTime: dateOffset(-35)
+      };
+      var radiationOrder = {
+        resourceType: "ServiceRequest", id: "gbm-radiation-order", status: "active", intent: "order",
+        authoredOn: dateOffset(-8),
+        code: { text: "Adjuvant external beam radiation therapy — 60 Gy in 30 fractions" },
+        note: [{ text: "Synthetic demonstration prescription: 2 Gy per fraction; 5 of 30 fractions delivered (10 Gy delivered)." }]
+      };
+      var radiationCourse = {
+        resourceType: "Procedure", id: "gbm-radiation-course", status: "in-progress",
+        code: { text: "External beam radiation therapy — 60 Gy / 30 fractions; 5 of 30 fractions completed" },
+        performedPeriod: { start: dateOffset(-7), end: dateOffset(-1) },
+        note: [{ text: "Illustrative treatment progress: 5 fractions delivered, 25 remaining." }]
+      };
+      var meds = [
+        medication("gbm-tmz", "Temozolomide (TMZ)", "Concurrent with radiotherapy; synthetic regimen, dose not specified."),
+        medication("gbm-dex", "Dexamethasone", "Post-operative corticosteroid; taper details not specified."),
+        medication("gbm-keppra", "Levetiracetam (Keppra)", "Seizure management; dose not specified."),
+        medication("gbm-olanzapine", "Olanzapine", "Supportive antiemetic medication with TMZ; dose not specified.")
+      ];
+      var wbcValues = [6.2, 5.8, 5.4, 5.1];
+      var labs = wbcValues.map(function (value, index) {
+        return {
+          resourceType: "Observation", id: "gbm-wbc-" + index, status: "final",
+          category: [{ text: "Laboratory" }],
+          code: { coding: [{ system: "http://loinc.org", code: "6690-2", display: "Leukocytes [#/volume] in Blood" }], text: "White blood cell count (WBC)" },
+          effectiveDateTime: dateOffset(-21 + index * 7),
+          valueQuantity: { value: value, unit: "10^9/L", system: "http://unitsofmeasure.org", code: "10*9/L" },
+          note: [{ text: "Synthetic weekly CBC result for demonstration only." }]
+        };
+      });
+      return {
+        patient: patient, problems: [diagnosis], allergies: [], medications: meds,
+        immunizations: [], results: labs, procedures: [radiationCourse],
+        serviceRequests: [radiationOrder], medicationAdministrations: [], diagnosticReports: []
+      };
+    }
+
     // Oncology classification uses coded concepts and text as a practical fallback.
     // A production deployment should also use the local terminology service and oncology profiles.
-    var oncologyTerms = /cancer|carcinoma|neoplasm|malignan|metasta|lymphoma|leukemia|myeloma|sarcoma|melanoma|oncolog|tumou?r|radiotherap|radiation therapy|brachytherap|chemotherap|antineoplastic|immunotherap|targeted therap|proton therap|stereotactic|imrt|vmat|sbrt|srs|her2|ki-?67|cea|ca ?19-?9|ca ?125|psa|afp|biopsy|pathology/i;
+    var oncologyTerms = /cancer|carcinoma|neoplasm|malignan|metasta|lymphoma|leukemia|myeloma|sarcoma|melanoma|oncolog|tumou?r|radiotherap|radiation therapy|brachytherap|chemotherap|antineoplastic|immunotherap|targeted therap|proton therap|stereotactic|imrt|vmat|sbrt|srs|her2|ki-?67|cea|ca ?19-?9|ca ?125|psa|afp|biopsy|pathology|white blood cell|wbc|leukocyte|blood count|cbc/i;
     var radiationTerms = /radiotherap|radiation therapy|radiation treatment|brachytherap|external beam|linear accelerator|linac|proton therap|stereotactic|imrt|vmat|sbrt|srs|gamma knife|cyberknife/i;
-    var systemicTerms = /chemotherap|antineoplastic|immunotherap|targeted therap|paclitaxel|docetaxel|carboplatin|cisplatin|oxaliplatin|doxorubicin|cyclophosphamide|etoposide|gemcitabine|capecitabine|fluorouracil|5-fu|pembrolizumab|nivolumab|trastuzumab|rituximab|bevacizumab|osimertinib|letrozole|tamoxifen/i;
+    var systemicTerms = /chemotherap|temozolomide|antineoplastic|immunotherap|targeted therap|paclitaxel|docetaxel|carboplatin|cisplatin|oxaliplatin|doxorubicin|cyclophosphamide|etoposide|gemcitabine|capecitabine|fluorouracil|5-fu|pembrolizumab|nivolumab|trastuzumab|rituximab|bevacizumab|osimertinib|letrozole|tamoxifen/i;
+    var supportiveMedicationTerms = /dexamethasone|levetiracetam|keppra|olanzapine|temozolomide/i;
 
     function renderOncology(data) {
       var radiationProcedures = data.procedures.filter(function (item) {
@@ -397,11 +470,14 @@
       renderOncologyList("oncology-allergies", data.allergies.map(function (item) {
         return { resource: item, title: codeText(item.code) || "Allergy", detail: item.clinicalStatus ? "Clinical status: " + codeText(item.clinicalStatus) : (item.verificationStatus ? "Verification: " + codeText(item.verificationStatus) : "") };
       }));
-      renderOncologyList("oncology-medications", chemoMeds.map(function (item) {
+      var oncologyMeds = data.medicationAdministrations.concat(data.medications).filter(function (item) {
+        return matches(supportiveMedicationTerms, [medicationName(item), item.dosage && item.dosage.text]);
+      });
+      renderOncologyList("oncology-medications", oncologyMeds.map(function (item) {
         return { resource: item, title: medicationName(item), detail: item.status ? "Status: " + item.status : "Medication record" };
       }));
       renderOncologyList("oncology-results", oncologyResults);
-      var total = radiation.length + chemo.length + oncologyProblems.length + data.allergies.length + chemoMeds.length + oncologyResults.length;
+      var total = radiation.length + chemo.length + oncologyProblems.length + data.allergies.length + oncologyMeds.length + oncologyResults.length;
       document.getElementById("oncology-status").textContent = total
         ? "Showing " + total + " oncology-related entries and all available allergy records. Classification is based on the coded concepts and descriptions returned by the FHIR server."
         : "No matching oncology records were returned by the connected FHIR server. This may mean the sandbox has no oncology data, or that the server does not expose these resource types.";
