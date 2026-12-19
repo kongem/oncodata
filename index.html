@@ -35,55 +35,42 @@
     .signin-actions li:first-child a{background:var(--orange);color:white}
     .signin-actions li:last-child a{border:1px solid var(--line);background:white;color:var(--navy)}
     .signin-actions ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+    #signed-out{min-height:calc(100vh - 140px);max-width:780px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 55px rgba(18,36,58,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 32px}
+    .hero-logo{display:block;width:min(100%,470px);height:auto;margin:0 auto 25px}
+    .hero-kicker{margin:0 0 12px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .hero-copy{max-width:480px;margin:0 0 27px;color:var(--muted);font-size:15px}
+    .signin-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+    .signin-actions a{display:inline-block;text-decoration:none;font-weight:700;padding:11px 23px;border-radius:999px}
+    .signin-actions li:first-child a{background:var(--orange);color:white}
+    .signin-actions li:last-child a{border:1px solid var(--line);background:white;color:var(--navy)}
+    .signin-actions ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
     .page-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 20px}
     h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.055em;line-height:1.1;margin:4px 0 0;color:var(--navy)}
     h2{font-size:16px;letter-spacing:-.02em;margin:0;color:var(--navy)}
     .eyebrow{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
-    .eyebrow.oncology{color:var(--orange)}
     #sign-out{font-size:13px;font-weight:650}
-    .identity-panel{display:flex;align-items:center;gap:18px;background:var(--navy);color:white;border-radius:16px;padding:20px 24px;margin-bottom:20px}
+    .identity-panel{display:flex;align-items:center;gap:18px;background:var(--navy);color:white;border-radius:16px;padding:20px 24px;margin-bottom:25px}
     .identity-avatar{width:46px;height:46px;flex:0 0 46px;border:1px solid #4d6b84;border-radius:50%;display:grid;place-items:center;color:#8ce3ee;font-size:22px}
     .identity-label{color:#9bdce7;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
     #identity{font-size:17px;font-weight:650;margin:3px 0 0}
-    .view-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 22px;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;width:fit-content;max-width:100%}
-    .view-tab{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:10px;background:transparent;color:var(--muted);font-size:13px;font-weight:700}
-    .view-tab:hover{background:#f0f5f9;color:var(--navy)}
-    .view-tab[aria-selected="true"]{background:var(--navy);color:#fff}
-    .view-tab[aria-selected="true"].oncology-tab{background:var(--orange);color:#fff}
-    .tab-badge{display:inline-flex;align-items:center;justify-content:center;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:750;background:rgba(18,36,58,.08);color:inherit}
-    .view-tab[aria-selected="true"] .tab-badge{background:rgba(255,255,255,.22);color:#fff}
-    .tab-panel[hidden]{display:none}
-    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 13px;flex-wrap:wrap}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 13px}
     .section-heading p{margin:3px 0 0;color:var(--muted);font-size:12px}
-    .section-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .date-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid #cfe6ed;border-radius:999px;background:#eaf8fb;color:#176b85;font-size:11px;font-weight:750;white-space:nowrap}
-    .date-chip.oncology{border-color:#f6d4c2;background:#fff4ee;color:#b4470c}
-    .segmented{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--paper);gap:2px}
-    .segmented button{padding:5px 11px;font-size:11px;font-weight:700;background:transparent;color:var(--muted)}
-    .segmented button:hover{background:#f3f6f9;color:var(--navy)}
-    .segmented button[aria-pressed="true"]{background:var(--navy);color:#fff}
     .clinical-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}
     .clinical-card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 15px rgba(18,36,58,.035)}
     .clinical-card.wide{grid-column:1/-1}
-    .card-head{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:linear-gradient(100deg,#f5fafc,#fff);flex-wrap:wrap}
-    .card-head.oncology-head{background:linear-gradient(100deg,#fff7f3,#fff)}
-    .card-title{display:flex;align-items:center;gap:10px;min-width:0}
-    .card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    .accent{width:4px;height:25px;background:var(--cyan);border-radius:5px;flex:0 0 4px}
-    .accent.oncology{background:var(--orange)}
-    .count{color:var(--muted);font-size:11px;font-weight:500;white-space:nowrap}
-    .see-more,.filter-pill{padding:6px 12px;border:1px solid #c9e0e8;background:white;color:var(--blue);font-size:11px}
-    .see-more:hover,.filter-pill:hover{background:var(--blue);color:white}
-    .filter-pill[aria-pressed="true"]{border-color:var(--orange);background:var(--orange);color:#fff}
+    .card-head{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:linear-gradient(100deg,#f5fafc,#fff)}
+    .card-title{display:flex;align-items:center;gap:10px}
+    .accent{width:4px;height:25px;background:var(--cyan);border-radius:5px}
+    .count{color:var(--muted);font-size:11px;font-weight:500}
+    .see-more{padding:6px 12px;border:1px solid #c9e0e8;background:white;color:var(--blue);font-size:11px}
+    .see-more:hover{background:var(--blue);color:white}
     .clinical-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
     .clinical-list li{min-width:0;padding:12px 16px;border-bottom:1px solid #edf1f5;font-size:12.5px;overflow-wrap:anywhere}
     .clinical-list li:nth-last-child(-n+2){border-bottom:0}
     .item-name{display:block;color:#23364b;font-size:13px;font-weight:700}
     .item-meta{display:block;margin-top:3px;color:var(--muted);font-size:10.5px}
-    .item-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:#eef5f9;color:#176b85;font-size:10px;font-weight:700;vertical-align:middle}
-    .item-tag.warn{background:#fff0ea;color:#b8450a}
     .empty{grid-column:1/-1;color:var(--muted);font-size:12px;font-style:italic}
-    .oncology-note{margin:16px 0 0;padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--muted);font-size:11.5px}
     .share-card{margin-top:18px;padding:20px 22px;border-radius:15px;background:var(--navy);color:white}
     .share-card h2{color:white}
     .share-card p{color:#d4e0eb;font-size:12px}
@@ -97,8 +84,8 @@
       main{padding-top:20px}
       #signed-out{min-height:calc(100vh - 100px);padding:36px 20px;border-radius:18px}
       .hero-logo{width:min(100%,360px)}
-      .view-tabs{width:100%}
-      .view-tab{flex:1 1 auto;justify-content:center}
+      #signed-out{min-height:calc(100vh - 100px);padding:36px 20px;border-radius:18px}
+      .hero-logo{width:min(100%,360px)}
       .clinical-grid{grid-template-columns:1fr}
       .clinical-card.wide{grid-column:auto}
       .clinical-list{grid-template-columns:1fr}
@@ -130,7 +117,6 @@
         </ul>
       </div>
     </section>
-
     <section id="record" hidden>
       <div class="page-heading">
         <div><div class="eyebrow">Personal health information</div><h1>My Health Record</h1></div>
@@ -140,125 +126,47 @@
         <div class="identity-avatar" aria-hidden="true">✳</div>
         <div><div class="identity-label">Patient Identity</div><p id="identity"></p></div>
       </section>
-
-      <div class="view-tabs" role="tablist" aria-label="Health record views">
-        <button class="view-tab" id="tab-ips" type="button" role="tab" aria-selected="true" aria-controls="panel-ips">
-          International Patient Summary
-        </button>
-        <button class="view-tab oncology-tab" id="tab-oncology" type="button" role="tab" aria-selected="false" aria-controls="panel-oncology" tabindex="-1">
-          Oncology Care <span class="tab-badge" id="oncology-tab-badge">0</span>
-        </button>
+      <div class="section-heading">
+        <div><div class="eyebrow">Clinical Overview</div><h2>Recent Patient Summary</h2><p>Recent information is shown first. Expand a section to view the full history.</p></div>
+        <span class="date-chip">◷ &nbsp;Last 6 months</span>
       </div>
-
-      <!-- Tab 1: International Patient Summary -->
-      <div class="tab-panel" id="panel-ips" role="tabpanel" aria-labelledby="tab-ips">
-        <div class="section-heading">
-          <div>
-            <div class="eyebrow">Clinical Overview</div>
-            <h2>Recent Patient Summary</h2>
-            <p>Showing the most recent 6 months of recorded data first. Expand a section to view the full history.</p>
-          </div>
-          <span class="date-chip" id="ips-date-chip">◷ &nbsp;Most recent 6 months</span>
-        </div>
-        <div class="clinical-grid">
-          <section class="clinical-card" aria-labelledby="problems-heading">
-            <div class="card-head"><div class="card-title"><span class="accent"></span><h2 id="problems-heading">Problems</h2><span class="count" id="problems-count"></span></div><button class="see-more" type="button" data-list="problems" hidden>See more</button></div>
-            <ul class="clinical-list" id="problems"></ul>
-          </section>
-          <section class="clinical-card" aria-labelledby="allergies-heading">
-            <div class="card-head"><div class="card-title"><span class="accent"></span><h2 id="allergies-heading">Allergies</h2><span class="count" id="allergies-count"></span></div><button class="see-more" type="button" data-list="allergies" hidden>See more</button></div>
-            <ul class="clinical-list" id="allergies"></ul>
-          </section>
-          <section class="clinical-card" aria-labelledby="medications-heading">
-            <div class="card-head"><div class="card-title"><span class="accent"></span><h2 id="medications-heading">Medications</h2><span class="count" id="medications-count"></span></div><button class="see-more" type="button" data-list="medications" hidden>See more</button></div>
-            <ul class="clinical-list" id="medications"></ul>
-          </section>
-          <section class="clinical-card" aria-labelledby="immunizations-heading">
-            <div class="card-head"><div class="card-title"><span class="accent"></span><h2 id="immunizations-heading">Immunizations</h2><span class="count" id="immunizations-count"></span></div><button class="see-more" type="button" data-list="immunizations" hidden>See more</button></div>
-            <ul class="clinical-list" id="immunizations"></ul>
-          </section>
-          <section class="clinical-card wide" aria-labelledby="results-heading">
-            <div class="card-head"><div class="card-title"><span class="accent"></span><h2 id="results-heading">Results</h2><span class="count" id="results-count"></span></div><button class="see-more" type="button" data-list="results" hidden>See more</button></div>
-            <ul class="clinical-list" id="results"></ul>
-          </section>
-        </div>
-        <section class="share-card" aria-labelledby="share-heading">
-          <div class="eyebrow" style="color:#8ed9e7"></div><h2 id="share-heading">SMART Health Link</h2>
-          <p>Generate a shareable link to your encrypted International Patient Summary.</p>
-          <p><button id="share" type="button">Create health link</button></p>
-          <p id="share-status" role="status" class="muted"></p>
-          <textarea id="share-link" hidden readonly></textarea>
-          <div id="qr" aria-label="QR code for the SMART Health Link"></div>
+      <div class="clinical-grid">
+        <section class="clinical-card" aria-labelledby="problems-heading">
+          <div class="card-head"><div class="card-title"><span class="accent"></span><h2 id="problems-heading">Problems</h2><span class="count" id="problems-count"></span></div><button class="see-more" type="button" data-list="problems" hidden>See more</button></div>
+          <ul class="clinical-list" id="problems"></ul>
+        </section>
+        <section class="clinical-card" aria-labelledby="allergies-heading">
+          <div class="card-head"><div class="card-title"><span class="accent"></span><h2 id="allergies-heading">Allergies</h2><span class="count" id="allergies-count"></span></div><button class="see-more" type="button" data-list="allergies" hidden>See more</button></div>
+          <ul class="clinical-list" id="allergies"></ul>
+        </section>
+        <section class="clinical-card" aria-labelledby="medications-heading">
+          <div class="card-head"><div class="card-title"><span class="accent"></span><h2 id="medications-heading">Medications</h2><span class="count" id="medications-count"></span></div><button class="see-more" type="button" data-list="medications" hidden>See more</button></div>
+          <ul class="clinical-list" id="medications"></ul>
+        </section>
+        <section class="clinical-card" aria-labelledby="immunizations-heading">
+          <div class="card-head"><div class="card-title"><span class="accent"></span><h2 id="immunizations-heading">Immunizations</h2><span class="count" id="immunizations-count"></span></div><button class="see-more" type="button" data-list="immunizations" hidden>See more</button></div>
+          <ul class="clinical-list" id="immunizations"></ul>
+        </section>
+        <section class="clinical-card wide" aria-labelledby="results-heading">
+          <div class="card-head"><div class="card-title"><span class="accent"></span><h2 id="results-heading">Results</h2><span class="count" id="results-count"></span></div><button class="see-more" type="button" data-list="results" hidden>See more</button></div>
+          <ul class="clinical-list" id="results"></ul>
         </section>
       </div>
-
-      <!-- Tab 2: Oncology Care (separate from IPS) -->
-      <div class="tab-panel" id="panel-oncology" role="tabpanel" aria-labelledby="tab-oncology" hidden>
-        <div class="section-heading">
-          <div>
-            <div class="eyebrow oncology">Specialty Care · Separate from IPS</div>
-            <h2>Oncology Care</h2>
-            <p>Radiation treatments, chemotherapy treatments, allergies, and oncology-focused problems, medications, and results.</p>
-          </div>
-          <div class="section-controls">
-            <div class="segmented" role="group" aria-label="Oncology timeframe">
-              <button type="button" id="onc-range-recent" aria-pressed="true">Most recent 6 months</button>
-              <button type="button" id="onc-range-all" aria-pressed="false">All history</button>
-            </div>
-            <span class="date-chip oncology" id="onc-date-chip">◷ &nbsp;Most recent 6 months</span>
-          </div>
-        </div>
-        <div class="clinical-grid">
-          <section class="clinical-card" aria-labelledby="onc-radiation-heading">
-            <div class="card-head oncology-head"><div class="card-title"><span class="accent oncology"></span><h2 id="onc-radiation-heading">Radiation Treatments</h2><span class="count" id="onc-radiation-count"></span></div><button class="see-more" type="button" data-list="onc-radiation" hidden>See more</button></div>
-            <ul class="clinical-list" id="onc-radiation"></ul>
-          </section>
-          <section class="clinical-card" aria-labelledby="onc-chemo-heading">
-            <div class="card-head oncology-head"><div class="card-title"><span class="accent oncology"></span><h2 id="onc-chemo-heading">Chemotherapy Treatments</h2><span class="count" id="onc-chemo-count"></span></div><button class="see-more" type="button" data-list="onc-chemo" hidden>See more</button></div>
-            <ul class="clinical-list" id="onc-chemo"></ul>
-          </section>
-          <section class="clinical-card" aria-labelledby="onc-allergies-heading">
-            <div class="card-head oncology-head"><div class="card-title"><span class="accent oncology"></span><h2 id="onc-allergies-heading">Allergies</h2><span class="count" id="onc-allergies-count"></span></div><button class="see-more" type="button" data-list="onc-allergies" hidden>See more</button></div>
-            <ul class="clinical-list" id="onc-allergies"></ul>
-          </section>
-          <section class="clinical-card" aria-labelledby="onc-problems-heading">
-            <div class="card-head oncology-head"><div class="card-title"><span class="accent oncology"></span><h2 id="onc-problems-heading">Oncology Problems</h2><span class="count" id="onc-problems-count"></span></div><button class="see-more" type="button" data-list="onc-problems" hidden>See more</button></div>
-            <ul class="clinical-list" id="onc-problems"></ul>
-          </section>
-          <section class="clinical-card" aria-labelledby="onc-medications-heading">
-            <div class="card-head oncology-head"><div class="card-title"><span class="accent oncology"></span><h2 id="onc-medications-heading">Oncology Medications</h2><span class="count" id="onc-medications-count"></span></div><button class="see-more" type="button" data-list="onc-medications" hidden>See more</button></div>
-            <ul class="clinical-list" id="onc-medications"></ul>
-          </section>
-          <section class="clinical-card wide" aria-labelledby="onc-results-heading">
-            <div class="card-head oncology-head">
-              <div class="card-title"><span class="accent oncology"></span><h2 id="onc-results-heading">Oncology Results</h2><span class="count" id="onc-results-count"></span></div>
-              <div class="card-actions">
-                <button class="filter-pill" id="toggle-safety-labs" type="button" aria-pressed="false" hidden>Include safety labs (CBC/CMP)</button>
-                <button class="see-more" type="button" data-list="onc-results" hidden>See more</button>
-              </div>
-            </div>
-            <ul class="clinical-list" id="onc-results"></ul>
-          </section>
-        </div>
-        <p class="oncology-note">
-          Oncology filtering matches mCODE profiles, clinical terminologies (ICD-10, SNOMED CT, CPT, HCPCS, ATC, LOINC), and oncology keywords across FHIR resources. Allergies are displayed in full for treatment safety. This view is separate from the International Patient Summary and is not included in the IPS SMART Health Link bundle.
-        </p>
-      </div>
+      <section class="share-card" aria-labelledby="share-heading">
+        <div class="eyebrow" style="color:#8ed9e7"></div><h2 id="share-heading">SMART Health Link</h2>
+        <p>Generate a shareable link to your encrypted patient summary.</p>
+        <p><button id="share" type="button">Create health link</button></p>
+        <p id="share-status" role="status" class="muted"></p>
+        <textarea id="share-link" hidden readonly></textarea>
+        <div id="qr" aria-label="QR code for the SMART Health Link"></div>
+      </section>
     </section>
-
     <p id="error" class="error" hidden></p>
   </main>
   <script>
     var params = new URLSearchParams(location.search);
     var cameBackFromAuth = params.has("code") || params.has("error") || params.has("state");
     var summary = null;
-    var oncologyView = null;
-    var ipsCutoffDate = null;
-    var oncCutoffDate = null;
-    var oncologyTimeframe = "recent"; // "recent" (most recent 6 months of data) | "all"
-    var includeSafetyLabs = false;
-    var expandedSections = {};
-    var sectionContent = {};
 
     // Only initialize the SMART session after the authorization server returns to this page.
     // A normal visit displays the landing page without attempting an OAuth callback.
@@ -282,55 +190,8 @@
       });
     });
 
-    // Tab switching between International Patient Summary and Oncology Care.
-    var tabButtons = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-    function activateTab(tab) {
-      tabButtons.forEach(function (button) {
-        var selected = button === tab;
-        button.setAttribute("aria-selected", selected ? "true" : "false");
-        button.tabIndex = selected ? 0 : -1;
-        var panel = document.getElementById(button.getAttribute("aria-controls"));
-        if (panel) panel.hidden = !selected;
-      });
-    }
-    tabButtons.forEach(function (button, index) {
-      button.addEventListener("click", function () { activateTab(button); });
-      button.addEventListener("keydown", function (event) {
-        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-          event.preventDefault();
-          var next = tabButtons[(index + (event.key === "ArrowRight" ? 1 : -1) + tabButtons.length) % tabButtons.length];
-          activateTab(next);
-          next.focus();
-        }
-      });
-    });
-
-    // Oncology timeframe toggle (Most recent 6 months of data vs All history).
-    document.getElementById("onc-range-recent").addEventListener("click", function () {
-      setOncologyTimeframe("recent");
-    });
-    document.getElementById("onc-range-all").addEventListener("click", function () {
-      setOncologyTimeframe("all");
-    });
-    function setOncologyTimeframe(mode) {
-      oncologyTimeframe = mode;
-      document.getElementById("onc-range-recent").setAttribute("aria-pressed", mode === "recent" ? "true" : "false");
-      document.getElementById("onc-range-all").setAttribute("aria-pressed", mode === "all" ? "true" : "false");
-      ["onc-radiation", "onc-chemo", "onc-allergies", "onc-problems", "onc-medications", "onc-results"].forEach(function (key) {
-        expandedSections[key] = false;
-      });
-      if (oncologyView) renderOncologyView(oncologyView);
-    }
-
-    // Optional CBC/CMP safety labs toggle on Oncology Results card.
-    document.getElementById("toggle-safety-labs").addEventListener("click", function () {
-      includeSafetyLabs = !includeSafetyLabs;
-      this.setAttribute("aria-pressed", includeSafetyLabs ? "true" : "false");
-      if (oncologyView) renderOncologyResults(oncologyView);
-    });
-
-    // The sandbox does not implement Patient/$summary. These reads populate the
-    // International Patient Summary plus additional FHIR resources for Oncology Care.
+    // The sandbox does not implement Patient/$summary. These reads are the
+    // sections of an International Patient Summary, scoped to the signed-in patient.
     function loadSummary(client) {
       var id = client.patient.id;
       return Promise.all([
@@ -339,12 +200,7 @@
         search(client, "AllergyIntolerance", id),
         search(client, "MedicationRequest", id),
         search(client, "Immunization", id),
-        search(client, "Observation", id),
-        search(client, "Procedure", id),
-        search(client, "MedicationAdministration", id),
-        search(client, "MedicationStatement", id),
-        search(client, "ServiceRequest", id),
-        search(client, "DiagnosticReport", id)
+        search(client, "Observation", id)
       ]).then(function (rows) {
         summary = {
           patient: rows[0],
@@ -352,19 +208,14 @@
           allergies: rows[2],
           medications: rows[3],
           immunizations: rows[4],
-          results: rows[5],
-          procedures: rows[6],
-          medicationAdministrations: rows[7],
-          medicationStatements: rows[8],
-          serviceRequests: rows[9],
-          diagnosticReports: rows[10]
+          results: rows[5]
         };
         return summary;
       });
     }
 
     function search(client, type, patientId) {
-      return client.request(type + "?patient=" + encodeURIComponent(patientId) + "&_count=100")
+      return client.request(type + "?patient=" + encodeURIComponent(patientId) + "&_count=20")
         .then(function (bundle) {
           return ((bundle && bundle.entry) || []).map(function (entry) { return entry.resource; }).filter(Boolean);
         })
@@ -381,657 +232,87 @@
         patient.birthDate || "Birth date not recorded",
         formatAge(patient.birthDate)
       ].join(" · ");
-
-      // Anchor IPS "most recent 6 months" to the latest recorded clinical date in IPS data.
-      var ipsItems = [].concat(data.problems, data.allergies, data.medications, data.immunizations, data.results);
-      var ipsWindow = computeRecentWindow(ipsItems);
-      ipsCutoffDate = ipsWindow.cutoff;
-      updateDateChip("ips-date-chip", ipsWindow, "recent");
-
-      fillList("problems", data.problems, function (item) { return codeText(item.code); }, { cutoff: ipsCutoffDate });
-      fillList("allergies", data.allergies, function (item) { return codeText(item.code); }, { cutoff: ipsCutoffDate });
-      fillList("medications", data.medications, medicationName, { cutoff: ipsCutoffDate });
-      fillList("immunizations", data.immunizations, function (item) { return codeText(item.vaccineCode); }, { cutoff: ipsCutoffDate });
-      fillList("results", data.results, resultLine, { cutoff: ipsCutoffDate });
-
-      // Build and render the separate Oncology Care tab.
-      oncologyView = buildOncologyView(data);
-      renderOncologyView(oncologyView);
+      fillList("problems", data.problems, function (item) { return codeText(item.code); });
+      fillList("allergies", data.allergies, function (item) { return codeText(item.code); });
+      fillList("medications", data.medications, medicationName);
+      fillList("immunizations", data.immunizations, function (item) { return codeText(item.vaccineCode); });
+      fillList("results", data.results, resultLine);
     }
 
-    // Compute the 6-month window ending at the most recent valid date in a list of FHIR resources.
-    function computeRecentWindow(items) {
-      var latest = null;
-      items.forEach(function (item) {
-        var parsed = parseFhirDate(resourceDate(item));
-        if (parsed && (!latest || parsed.getTime() > latest.getTime())) {
-          latest = parsed;
-        }
-      });
-      if (!latest) return { latest: null, cutoff: null };
-      var cutoff = new Date(latest.getTime());
-      cutoff.setMonth(cutoff.getMonth() - 6);
-      return { latest: latest, cutoff: cutoff };
-    }
+    var expandedSections = {};
+    var sectionContent = {};
 
-    function updateDateChip(elementId, windowInfo, mode) {
-      var chip = document.getElementById(elementId);
-      if (!chip) return;
-      if (mode === "all") {
-        chip.textContent = "◷  All recorded dates";
-        return;
-      }
-      if (windowInfo && windowInfo.latest && windowInfo.cutoff) {
-        chip.textContent = "◷  Most recent 6 months (" + formatShortMonthYear(windowInfo.cutoff) + " – " + formatShortMonthYear(windowInfo.latest) + ")";
-      } else {
-        chip.textContent = "◷  Most recent 6 months";
-      }
-    }
-
-    function formatShortMonthYear(date) {
-      return date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-    }
-
-    // Show entries within the most recent 6 months of recorded data and keep full history behind See more.
-    function fillList(id, items, label, options) {
-      options = options || {};
-      sectionContent[id] = { items: items, label: label, options: options };
+    // Show recent entries in a compact section and retain the complete history behind See more.
+    // It reads each resource's clinical date and display label; the student sees a six-month summary by default.
+    function fillList(id, items, label) {
+      sectionContent[id] = { items: items, label: label };
       var list = document.getElementById(id);
       var count = document.getElementById(id + "-count");
       var button = document.querySelector('[data-list="' + id + '"]');
       list.textContent = "";
-
       var ordered = items.slice().sort(function (a, b) {
-        var da = parseFhirDate(resourceDate(a));
-        var db = parseFhirDate(resourceDate(b));
-        return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
+        return (resourceDate(b) || "").localeCompare(resourceDate(a) || "");
       });
-
-      var cutoff = options.cutoff || null;
-      var recent = cutoff ? ordered.filter(function (item) {
-        var parsed = parseFhirDate(resourceDate(item));
-        return !parsed || parsed.getTime() >= cutoff.getTime();
-      }) : ordered;
-
-      var visible = expandedSections[id] ? ordered : recent;
+      var cutoff = new Date();
+      cutoff.setMonth(cutoff.getMonth() - 6);
+      var visible = expandedSections[id] ? ordered : ordered.filter(function (item) {
+        var date = resourceDate(item);
+        return !date || new Date(date) >= cutoff;
+      });
       count.textContent = items.length + (items.length === 1 ? " item" : " items");
-      if (button) {
-        button.hidden = recent.length >= ordered.length;
-        button.textContent = expandedSections[id] ? "Show recent" : "See more (" + ordered.length + ")";
-      }
-
+      button.hidden = visible.length >= ordered.length;
+      button.textContent = expandedSections[id] ? "Show recent" : "See more";
       if (!visible.length) {
         var empty = document.createElement("li");
         empty.className = "empty";
-        empty.textContent = items.length
-          ? (options.emptyWindowText || "No entries recorded in the most recent 6 months of data.")
-          : (options.emptyNoneText || "No information recorded.");
+        empty.textContent = items.length ? "No entries recorded in the last 6 months." : "No information recorded.";
         list.appendChild(empty);
         return;
       }
-
       visible.forEach(function (item) {
         var li = document.createElement("li");
         var name = document.createElement("span");
         name.className = "item-name";
         name.textContent = label(item) || "Unnamed";
-
-        if (options.tagFn) {
-          var tagInfo = options.tagFn(item);
-          if (tagInfo && tagInfo.text) {
-            var tag = document.createElement("span");
-            tag.className = "item-tag" + (tagInfo.warn ? " warn" : "");
-            tag.textContent = tagInfo.text;
-            name.appendChild(tag);
-          }
-        }
         li.appendChild(name);
-
+        var date = resourceDate(item);
         var meta = document.createElement("span");
         meta.className = "item-meta";
-        if (options.metaFn) {
-          meta.textContent = options.metaFn(item);
-        } else {
-          var date = resourceDate(item);
-          meta.textContent = date ? formatDisplayDate(date) : "Date not recorded";
-        }
+        meta.textContent = date ? formatDisplayDate(date) : "Date not recorded";
         li.appendChild(meta);
         list.appendChild(li);
       });
     }
 
-    // Expand or collapse only the clinical section selected by the user.
+    // Find the best available clinical date for common FHIR resource types.
+    // It reads effective, onset, occurrence, authored, recorded, or issued dates; the student sees dated entries.
+    function resourceDate(item) {
+      return item.effectiveDateTime || (item.effectivePeriod && (item.effectivePeriod.end || item.effectivePeriod.start))
+        || item.onsetDateTime || item.recordedDate || item.occurrenceDateTime
+        || item.authoredOn || item.date || item.issued || "";
+    }
+
+    // Format an ISO FHIR date for a short patient-facing date label.
+    // It reads a FHIR date string; the student sees a localized calendar date.
+    function formatDisplayDate(value) {
+      var date = new Date(value);
+      return isNaN(date.getTime()) ? value : date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    }
+
+    // Expand or collapse only the clinical section selected by the patient.
+    // It reads the section id from the button; the student sees either recent records or the full history.
     document.querySelectorAll(".see-more").forEach(function (button) {
       button.addEventListener("click", function () {
         var id = button.getAttribute("data-list");
         expandedSections[id] = !expandedSections[id];
         var section = sectionContent[id];
-        if (section) fillList(id, section.items, section.label, section.options);
+        if (section) fillList(id, section.items, section.label);
       });
     });
 
-    // =========================================================================
-    // Oncology Care classification & rendering (separate from IPS)
-    // =========================================================================
-
-    var RADIATION_REGEX = /\b(radiotherap\w*|radiation\s*(therap\w*|oncolog\w*|treat\w*|deliver\w*|beam|dos\w*|simulat\w*|planning)|external\s*beam|ebrt|imrt|vmat|sbrt|srs|igrt|brachytherap\w*|proton\s*(beam|therap\w*)|stereotactic\s*(body|radio\w*)|teletherap\w*|teleradiotherap\w*|linac|mr-?linac|total\s*body\s*irradiat\w*|irradiat\w*|radionuclide\s*therap\w*)\b/i;
-
-    var CHEMO_REGEX = /\b(chemotherap\w*|antineoplastic|cytotoxic|immunotherap\w*|checkpoint\s*inhibitor|car-?t\b|androgen\s*deprivation|cisplatin|carboplatin|oxaliplatin|paclitaxel|docetaxel|cabazitaxel|doxorubicin|epirubicin|daunorubicin|cyclophosphamide|ifosfamide|fluorouracil|5-fu\b|capecitabine|gemcitabine|methotrexate|pemetrexed|irinotecan|topotecan|etoposide|vincristine|vinblastine|vinorelbine|bleomycin|mitomycin|temozolomide|bendamustine|bortezomib|carfilzomib|cytarabine|fludarabine|azacitidine|decitabine|melphalan|busulfan|chlorambucil|lomustine|carmustine|dacarbazine|eribulin|trabectedin|hydroxyurea|mercaptopurine|cladribine|pembrolizumab|nivolumab|atezolizumab|durvalumab|ipilimumab|avelumab|cemiplimab|trastuzumab|pertuzumab|bevacizumab|cetuximab|panitumumab|rituximab|obinutuzumab|daratumumab|brentuximab|sacituzumab|enfortumab|imatinib|dasatinib|nilotinib|osimertinib|erlotinib|gefitinib|alectinib|crizotinib|sunitinib|sorafenib|pazopanib|cabozantinib|lenvatinib|axitinib|ibrutinib|acalabrutinib|venetoclax|olaparib|niraparib|rucaparib|talazoparib|palbociclib|ribociclib|abemaciclib|everolimus|temsirolimus|dabrafenib|trametinib|vemurafenib|encorafenib|lenalidomide|pomalidomide|thalidomide|sotorasib|regorafenib|ruxolitinib|tamoxifen|anastrozole|letrozole|exemestane|fulvestrant|leuprolide|goserelin|degarelix|relugolix|bicalutamide|enzalutamide|apalutamide|darolutamide|abiraterone)\b/i;
-
-    var ENDOCRINE_ONC_REGEX = /\b(tamoxifen|anastrozole|letrozole|exemestane|fulvestrant|leuprolide|goserelin|degarelix|relugolix|bicalutamide|enzalutamide|apalutamide|darolutamide|abiraterone|androgen\s*deprivation|hormone\s*therap\w*)\b/i;
-
-    var ONC_SUPPORTIVE_MED_REGEX = /\b(filgrastim|pegfilgrastim|sargramostim|ondansetron|granisetron|palonosetron|aprepitant|fosaprepitant|rolapitant|netupitant|leucovorin|mesna|dexrazoxane|amifostine|rasburicase|palifermin|zoledronic|denosumab|pamidronate|epoetin|darbepoetin|eltrombopag|romiplostim)\b/i;
-
-    var ONC_PROBLEM_REGEX = /\b(cancer|carcinoma|adenocarcinoma|sarcoma|lymphoma|leukemia|leukaemia|myeloma|melanoma|glioma|glioblastoma|astrocytoma|meningioma|mesothelioma|neuroblastoma|retinoblastoma|hepatoblastoma|nephroblastoma|wilms|seminoma|teratoma|choriocarcinoma|malignan\w*|neoplasm|metasta\w*|oncolog\w*|tumou?r|ductal\s+in\s+situ|dcis\b|lcis\b|myelodysplastic|myeloproliferative|polycythemia\s+vera|waldenstrom|hodgkin|burkitt|kaposi|basal\s+cell|squamous\s+cell|chemotherapy[- ]induced|radiation[- ]induced|febrile\s+neutropenia|neutropeni\w*|tumou?r\s+lysis|mucositis|lymphedema)\b/i;
-
-    var BENIGN_EXCLUDE_REGEX = /\bbenign\b/i;
-
-    var ONC_RESULT_REGEX = /\b(psa\b|prostate[- ]specific\s+antigen|cea\b|carcinoembryonic|ca[- ]?125|ca[- ]?19[- ]?9|ca[- ]?15[- ]?3|ca[- ]?27[- .]?29|alpha[- ]?fetoprotein|\bafp\b|beta[- ]?hcg|ldh\b|lactate\s+dehydrogenase|beta[- ]?2[- ]?microglobulin|thyroglobulin|chromogranin|calcitonin|estrogen\s+receptor|progesterone\s+receptor|\ber\s*\/\s*pr\b|her2|erbb2|ki[- ]?67|pd[- ]?l1|brca[12]|egfr|alk\b|kras|braf|msi\b|microsatellite|mmr\b|oncotype|gleason|tnm\b|tumor\s+(stage|grade|size|marker|burden|margin)|cancer\s+(stage|disease\s+status)|staging|ecog\b|karnofsky|biopsy|pathology|histolog\w*|cytolog\w*|pet\s*\/?\s*ct|fdg[- ]?pet|bone\s+scan|mammogra\w*|pap\s+smear|malignan\w*|neoplasm|metasta\w*|carcinoma)\b/i;
-
-    var SAFETY_LAB_REGEX = /\b(white\s+blood\s+cell|\bwbc\b|leukocyte|neutrophil|\banc\b|hemoglobin|\bhgb\b|hematocrit|\bhct\b|platelet|\bplt\b|creatinine|\begfr\b|glomerular\s+filtration|\bbun\b|urea\s+nitrogen|bilirubin|\bast\b|aspartate\s+aminotransferase|\balt\b|alanine\s+aminotransferase|alkaline\s+phosphatase|albumin|potassium|calcium|uric\s+acid)\b/i;
-
-    var RADIATION_SNOMED = {
-      "108290001": true, "33195004": true, "1287742003": true, "1156506007": true,
-      "152198000": true, "1156505006": true, "441799006": true, "1156530009": true,
-      "399315003": true, "10611004": true, "228748004": true, "228782005": true
-    };
-
-    var CHEMO_SNOMED = {
-      "367336001": true, "385786002": true, "76334006": true, "169413002": true,
-      "428604001": true, "265764009": true, "413737000": true
-    };
-
-    var ONC_RESULT_LOINC = {
-      "2857-1": true, "35741-8": true, "19195-7": true, "2039-6": true, "10334-1": true,
-      "24108-3": true, "6875-9": true, "17842-6": true, "1834-1": true, "21198-7": true,
-      "2532-0": true, "14804-9": true, "1952-1": true, "3013-0": true, "16112-5": true,
-      "16113-3": true, "48676-1": true, "18474-7": true, "89247-1": true, "89243-0": true,
-      "21908-9": true, "21905-5": true, "21906-3": true, "21907-1": true, "35266-6": true,
-      "88040-1": true, "97509-4": true
-    };
-
-    var SAFETY_LAB_LOINC = {
-      "6690-2": true, "26464-8": true, "751-8": true, "26499-4": true, "770-8": true,
-      "718-7": true, "4544-3": true, "777-3": true, "26515-7": true, "2160-0": true,
-      "33914-3": true, "62238-1": true, "98979-8": true, "3094-0": true, "1975-2": true,
-      "1920-8": true, "1742-6": true, "6768-6": true, "1751-7": true, "2823-3": true,
-      "17861-6": true, "3084-1": true
-    };
-
-    function buildOncologyView(data) {
-      var allMedResources = dedupeResources([].concat(
-        data.medicationAdministrations || [],
-        data.medications || [],
-        data.medicationStatements || []
-      ));
-      var allProceduresAndOrders = dedupeResources([].concat(
-        data.procedures || [],
-        data.serviceRequests || []
-      ));
-
-      var radiation = allProceduresAndOrders.filter(isRadiationResource);
-
-      var chemoProcedures = allProceduresAndOrders.filter(function (r) {
-        return !isRadiationResource(r) && isChemoResource(r);
-      });
-      var chemoMeds = allMedResources.filter(isChemoResource);
-      var chemo = dedupeResources(chemoProcedures.concat(chemoMeds));
-
-      var allergies = (data.allergies || []).slice();
-
-      var oncProblems = (data.problems || []).filter(isOncologyProblem);
-
-      var oncMedications = allMedResources.filter(isOncologyMedication);
-
-      var allResultResources = dedupeResources([].concat(
-        data.results || [],
-        data.diagnosticReports || []
-      ));
-      var oncResultsStrict = allResultResources.filter(isOncologyResultStrict);
-      var safetyLabs = allResultResources.filter(function (r) {
-        return !isOncologyResultStrict(r) && isSafetyLab(r);
-      });
-
-      return {
-        radiation: radiation,
-        chemo: chemo,
-        allergies: allergies,
-        problems: oncProblems,
-        medications: oncMedications,
-        resultsStrict: oncResultsStrict,
-        safetyLabs: safetyLabs
-      };
-    }
-
-    function renderOncologyView(view) {
-      var totalBadgeCount = view.radiation.length + view.chemo.length + view.problems.length + view.medications.length + view.resultsStrict.length;
-      document.getElementById("oncology-tab-badge").textContent = String(totalBadgeCount);
-
-      // Anchor Oncology "most recent 6 months" to the latest date in oncology records (or IPS fallback).
-      var oncAllItems = [].concat(
-        view.radiation, view.chemo, view.allergies,
-        view.problems, view.medications, view.resultsStrict,
-        includeSafetyLabs ? view.safetyLabs : []
-      );
-      var oncWindow = computeRecentWindow(oncAllItems);
-      oncCutoffDate = oncologyTimeframe === "recent" ? (oncWindow.cutoff || ipsCutoffDate) : null;
-      updateDateChip("onc-date-chip", oncWindow, oncologyTimeframe);
-
-      var emptyWin = "No oncology entries recorded in the most recent 6 months of data.";
-
-      fillList("onc-radiation", view.radiation, radiationLabel, {
-        cutoff: oncCutoffDate,
-        metaFn: radiationMeta,
-        tagFn: function (item) {
-          return item.status ? { text: item.status } : null;
-        },
-        emptyWindowText: emptyWin,
-        emptyNoneText: "No radiation treatments found in available FHIR records."
-      });
-
-      fillList("onc-chemo", view.chemo, chemoLabel, {
-        cutoff: oncCutoffDate,
-        metaFn: chemoMeta,
-        tagFn: function (item) {
-          var text = collectResourceText(item);
-          if (ENDOCRINE_ONC_REGEX.test(text)) return { text: "Endocrine" };
-          if (item.resourceType === "Procedure") return { text: "Procedure" };
-          if (item.resourceType === "MedicationAdministration") return { text: "Administered" };
-          return { text: "Systemic" };
-        },
-        emptyWindowText: emptyWin,
-        emptyNoneText: "No chemotherapy treatments found in available FHIR records."
-      });
-
-      fillList("onc-allergies", view.allergies, function (item) { return codeText(item.code); }, {
-        cutoff: oncCutoffDate,
-        metaFn: allergyMeta,
-        tagFn: function (item) {
-          if (item.criticality === "high") return { text: "High criticality", warn: true };
-          if (item.criticality === "low") return { text: "Low criticality" };
-          return null;
-        },
-        emptyWindowText: "No allergies recorded in the most recent 6 months of data. Click See more to view all allergies.",
-        emptyNoneText: "No allergies recorded."
-      });
-
-      fillList("onc-problems", view.problems, function (item) { return codeText(item.code); }, {
-        cutoff: oncCutoffDate,
-        metaFn: problemMeta,
-        tagFn: function (item) {
-          var status = codeText(item.clinicalStatus);
-          return status ? { text: status, warn: /active|recurrence|relapse/i.test(status) } : null;
-        },
-        emptyWindowText: emptyWin,
-        emptyNoneText: "No oncology-related problems identified."
-      });
-
-      fillList("onc-medications", view.medications, medicationName, {
-        cutoff: oncCutoffDate,
-        metaFn: medicationMeta,
-        tagFn: function (item) {
-          var text = collectResourceText(item);
-          if (ENDOCRINE_ONC_REGEX.test(text)) return { text: "Endocrine" };
-          if (isChemoResource(item)) return { text: "Antineoplastic", warn: true };
-          if (ONC_SUPPORTIVE_MED_REGEX.test(text)) return { text: "Supportive" };
-          return { text: "Oncology-linked" };
-        },
-        emptyWindowText: emptyWin,
-        emptyNoneText: "No oncology-related medications identified."
-      });
-
-      renderOncologyResults(view);
-    }
-
-    function renderOncologyResults(view) {
-      var safetyBtn = document.getElementById("toggle-safety-labs");
-      safetyBtn.hidden = view.safetyLabs.length === 0;
-      safetyBtn.textContent = (includeSafetyLabs ? "Showing" : "Include") + " safety labs (" + view.safetyLabs.length + ")";
-
-      var combined = includeSafetyLabs
-        ? dedupeResources(view.resultsStrict.concat(view.safetyLabs))
-        : view.resultsStrict;
-
-      fillList("onc-results", combined, resultLine, {
-        cutoff: oncCutoffDate,
-        metaFn: resultMeta,
-        tagFn: function (item) {
-          if (item.resourceType === "DiagnosticReport") return { text: "Report" };
-          if (isOncologyResultStrict(item)) return { text: "Oncology" };
-          return { text: "Safety lab" };
-        },
-        emptyWindowText: "No oncology results recorded in the most recent 6 months of data.",
-        emptyNoneText: view.safetyLabs.length
-          ? "No cancer-specific results identified. Use \"Include safety labs\" to view CBC/CMP panels."
-          : "No oncology-related results identified."
-      });
-    }
-
-    // --- Oncology Matcher Helpers ---
-
-    function collectCodings(resource) {
-      var codings = [];
-      function pushCodeable(cc) {
-        if (!cc) return;
-        if (Array.isArray(cc)) { cc.forEach(pushCodeable); return; }
-        if (Array.isArray(cc.coding)) {
-          cc.coding.forEach(function (c) { if (c) codings.push(c); });
-        }
-      }
-      pushCodeable(resource.code);
-      pushCodeable(resource.category);
-      pushCodeable(resource.medicationCodeableConcept);
-      pushCodeable(resource.reasonCode);
-      pushCodeable(resource.bodySite);
-      return codings;
-    }
-
-    function collectResourceText(resource) {
-      var parts = [];
-      function addCC(cc) {
-        if (!cc) return;
-        if (Array.isArray(cc)) { cc.forEach(addCC); return; }
-        if (cc.text) parts.push(cc.text);
-        if (Array.isArray(cc.coding)) {
-          cc.coding.forEach(function (c) {
-            if (c && c.display) parts.push(c.display);
-          });
-        }
-      }
-      addCC(resource.code);
-      addCC(resource.category);
-      addCC(resource.medicationCodeableConcept);
-      addCC(resource.reasonCode);
-      addCC(resource.bodySite);
-      if (resource.medicationReference && resource.medicationReference.display) parts.push(resource.medicationReference.display);
-      if (resource.conclusion) parts.push(resource.conclusion);
-      if (Array.isArray(resource.note)) {
-        resource.note.forEach(function (n) { if (n && n.text) parts.push(n.text); });
-      }
-      if (resource.meta && Array.isArray(resource.meta.profile)) {
-        parts.push(resource.meta.profile.join(" "));
-      }
-      return parts.join(" ");
-    }
-
-    function hasProfileMatch(resource, regex) {
-      var profiles = (resource.meta && resource.meta.profile) || [];
-      return profiles.some(function (url) { return regex.test(url || ""); });
-    }
-
-    function isRadiationResource(resource) {
-      if (hasProfileMatch(resource, /radiotherapy|radiation/i)) return true;
-      var codings = collectCodings(resource);
-      for (var i = 0; i < codings.length; i++) {
-        var sys = (codings[i].system || "").toLowerCase();
-        var code = String(codings[i].code || "").trim();
-        if (RADIATION_SNOMED[code]) return true;
-        if (/cpt/.test(sys) && /^77[2-7]\d{2}$/.test(code)) {
-          var num = Number(code);
-          if (num >= 77261 && num <= 77799) return true;
-        }
-        if (/icd-?10-?pcs/.test(sys) && /^D[0-9A-Z]{6}$/i.test(code)) return true;
-      }
-      return RADIATION_REGEX.test(collectResourceText(resource));
-    }
-
-    function isChemoResource(resource) {
-      if (hasProfileMatch(resource, /cancer-related-medication|chemotherapy/i)) return true;
-      var codings = collectCodings(resource);
-      for (var i = 0; i < codings.length; i++) {
-        var sys = (codings[i].system || "").toLowerCase();
-        var code = String(codings[i].code || "").trim();
-        if (CHEMO_SNOMED[code]) return true;
-        if (/cpt/.test(sys) && /^96[45]\d{2}$/.test(code)) {
-          var num = Number(code);
-          if (num >= 96401 && num <= 96549) return true;
-        }
-        if (/hcpcs/.test(sys) && /^J9\d{3}$/i.test(code)) return true;
-        if (/atc|whocc/.test(sys) && /^L0[12]/i.test(code)) return true;
-      }
-      return CHEMO_REGEX.test(collectResourceText(resource));
-    }
-
-    function isOncologyProblem(condition) {
-      if (hasProfileMatch(condition, /mcode-(primary|secondary)-cancer/i)) return true;
-      var codings = collectCodings(condition);
-      for (var i = 0; i < codings.length; i++) {
-        var sys = (codings[i].system || "").toLowerCase();
-        var code = String(codings[i].code || "").trim().toUpperCase();
-        if (/icd-?10/.test(sys)) {
-          if (/^C([0-8]\d|9[0-6])/.test(code)) return true;
-          if (/^D(0\d|3[7-9]|4[0-8])/.test(code)) return true;
-          if (/^(Z85|Z51\.0|Z51\.1)/.test(code)) return true;
-        }
-        if (/icd-?9/.test(sys)) {
-          if (/^(1[4-9]\d|20\d|23[0-4]|V10)/.test(code)) return true;
-        }
-      }
-      var text = collectResourceText(condition);
-      if (BENIGN_EXCLUDE_REGEX.test(text) && !/\b(malignan\w*|cancer|carcinoma|metasta\w*|sarcoma|lymphoma|leukemia|tumou?r\s+lysis)\b/i.test(text)) {
-        return false;
-      }
-      return ONC_PROBLEM_REGEX.test(text);
-    }
-
-    function isOncologyMedication(med) {
-      if (isChemoResource(med)) return true;
-      var text = collectResourceText(med);
-      if (ONC_SUPPORTIVE_MED_REGEX.test(text)) return true;
-      var reasonText = [];
-      if (Array.isArray(med.reasonCode)) {
-        med.reasonCode.forEach(function (rc) {
-          if (rc.text) reasonText.push(rc.text);
-          (rc.coding || []).forEach(function (c) { if (c.display) reasonText.push(c.display); });
-        });
-      }
-      if (Array.isArray(med.reasonReference)) {
-        med.reasonReference.forEach(function (rr) { if (rr && rr.display) reasonText.push(rr.display); });
-      }
-      if (reasonText.length && ONC_PROBLEM_REGEX.test(reasonText.join(" "))) return true;
-      return false;
-    }
-
-    function isOncologyResultStrict(res) {
-      if (hasProfileMatch(res, /mcode-|tumor-marker|cancer-disease-status|tnm|genomics/i)) return true;
-      var codings = collectCodings(res);
-      for (var i = 0; i < codings.length; i++) {
-        var code = String(codings[i].code || "").trim();
-        if (ONC_RESULT_LOINC[code]) return true;
-      }
-      return ONC_RESULT_REGEX.test(collectResourceText(res));
-    }
-
-    function isSafetyLab(res) {
-      var codings = collectCodings(res);
-      for (var i = 0; i < codings.length; i++) {
-        var code = String(codings[i].code || "").trim();
-        if (SAFETY_LAB_LOINC[code]) return true;
-      }
-      return SAFETY_LAB_REGEX.test(collectResourceText(res));
-    }
-
-    function dedupeResources(items) {
-      var seen = {};
-      return items.filter(function (item) {
-        if (!item) return false;
-        var key = item.id ? (item.resourceType + "/" + item.id) : JSON.stringify([item.resourceType, resourceDate(item), codeText(item.code), medicationName(item)]);
-        if (seen[key]) return false;
-        seen[key] = true;
-        return true;
-      });
-    }
-
-    // --- Oncology Label & Metadata Formatters ---
-
-    function radiationLabel(item) {
-      var base = codeText(item.code) || "Radiation Therapy";
-      var site = Array.isArray(item.bodySite) && item.bodySite.length ? codeText(item.bodySite[0]) : "";
-      return site && base.toLowerCase().indexOf(site.toLowerCase()) === -1 ? base + " — " + site : base;
-    }
-
-    function radiationMeta(item) {
-      var bits = [];
-      var period = item.performedPeriod || item.occurrencePeriod;
-      if (period && period.start && period.end && period.start !== period.end) {
-        bits.push(formatDisplayDate(period.start) + " – " + formatDisplayDate(period.end));
-      } else {
-        var d = resourceDate(item);
-        bits.push(d ? formatDisplayDate(d) : "Date not recorded");
-      }
-      // Surface mCODE radiotherapy dose & sessions extensions if present.
-      var exts = Array.isArray(item.extension) ? item.extension : [];
-      exts.forEach(function (ext) {
-        var url = (ext.url || "").toLowerCase();
-        if (url.indexOf("sessions") !== -1 && ext.valueUnsignedInt != null) {
-          bits.push(ext.valueUnsignedInt + " fractions");
-        } else if (url.indexOf("dose-delivered") !== -1 && Array.isArray(ext.extension)) {
-          var totalDose = null;
-          var fractions = null;
-          ext.extension.forEach(function (sub) {
-            if (sub.url === "totalDoseDelivered" && sub.valueQuantity && sub.valueQuantity.value != null) {
-              totalDose = sub.valueQuantity.value + (sub.valueQuantity.unit ? " " + sub.valueQuantity.unit : "");
-            }
-            if (sub.url === "fractionsDelivered" && sub.valueUnsignedInt != null) {
-              fractions = sub.valueUnsignedInt + " fx";
-            }
-          });
-          if (totalDose) bits.push(totalDose + (fractions ? " / " + fractions : ""));
-        }
-      });
-      if (item.resourceType === "ServiceRequest") bits.push("Order");
-      return bits.join(" · ");
-    }
-
-    function chemoLabel(item) {
-      if (item.resourceType === "Procedure" || item.resourceType === "ServiceRequest") {
-        return codeText(item.code) || "Chemotherapy";
-      }
-      return medicationName(item);
-    }
-
-    function chemoMeta(item) {
-      var bits = [];
-      var d = resourceDate(item);
-      bits.push(d ? formatDisplayDate(d) : "Date not recorded");
-      if (item.status) bits.push(item.status);
-      var doseText = extractDosageText(item);
-      if (doseText) bits.push(doseText);
-      return bits.join(" · ");
-    }
-
-    function medicationMeta(item) {
-      var bits = [];
-      var d = resourceDate(item);
-      bits.push(d ? formatDisplayDate(d) : "Date not recorded");
-      if (item.status) bits.push(item.status);
-      var doseText = extractDosageText(item);
-      if (doseText) bits.push(doseText);
-      return bits.join(" · ");
-    }
-
-    function extractDosageText(item) {
-      if (Array.isArray(item.dosageInstruction) && item.dosageInstruction[0] && item.dosageInstruction[0].text) {
-        return item.dosageInstruction[0].text;
-      }
-      if (item.dosage) {
-        if (Array.isArray(item.dosage) && item.dosage[0] && item.dosage[0].text) return item.dosage[0].text;
-        if (item.dosage.text) return item.dosage.text;
-        if (item.dosage.dose && item.dosage.dose.value != null) {
-          return item.dosage.dose.value + (item.dosage.dose.unit ? " " + item.dosage.dose.unit : "");
-        }
-      }
-      return "";
-    }
-
-    function allergyMeta(item) {
-      var bits = [];
-      var d = resourceDate(item);
-      bits.push(d ? formatDisplayDate(d) : "Date not recorded");
-      var reactions = [];
-      if (Array.isArray(item.reaction)) {
-        item.reaction.forEach(function (r) {
-          (r.manifestation || []).forEach(function (m) {
-            var t = codeText(m);
-            if (t) reactions.push(t);
-          });
-        });
-      }
-      if (reactions.length) bits.push("Reaction: " + reactions.slice(0, 2).join(", "));
-      return bits.join(" · ");
-    }
-
-    function problemMeta(item) {
-      var bits = [];
-      var d = resourceDate(item);
-      bits.push(d ? formatDisplayDate(d) : "Date not recorded");
-      if (Array.isArray(item.stage) && item.stage[0] && item.stage[0].summary) {
-        var stageText = codeText(item.stage[0].summary);
-        if (stageText) bits.push(stageText);
-      }
-      return bits.join(" · ");
-    }
-
-    function resultMeta(item) {
-      var bits = [];
-      var d = resourceDate(item);
-      bits.push(d ? formatDisplayDate(d) : "Date not recorded");
-      if (item.status) bits.push(item.status);
-      return bits.join(" · ");
-    }
-
-    // =========================================================================
-    // Date & Formatting Utilities
-    // =========================================================================
-
-    // Find the best available clinical date for common FHIR resource types.
-    function resourceDate(item) {
-      if (!item) return "";
-      return item.effectiveDateTime
-        || (item.effectivePeriod && (item.effectivePeriod.end || item.effectivePeriod.start))
-        || item.performedDateTime
-        || (item.performedPeriod && (item.performedPeriod.end || item.performedPeriod.start))
-        || item.occurrenceDateTime
-        || (item.occurrencePeriod && (item.occurrencePeriod.end || item.occurrencePeriod.start))
-        || item.onsetDateTime
-        || (item.onsetPeriod && (item.onsetPeriod.end || item.onsetPeriod.start))
-        || item.recordedDate
-        || item.dateAsserted
-        || item.authoredOn
-        || item.date
-        || item.issued
-        || item.lastOccurrence
-        || "";
-    }
-
-    // Parse ISO FHIR dates safely without shifting YYYY-MM-DD backward across timezones.
-    function parseFhirDate(value) {
-      if (!value || typeof value !== "string") return null;
-      var trimmed = value.trim();
-      if (/^\d{4}$/.test(trimmed)) {
-        return new Date(Number(trimmed), 0, 1, 12, 0, 0);
-      }
-      var ym = trimmed.match(/^(\d{4})-(\d{2})$/);
-      if (ym) {
-        return new Date(Number(ym[1]), Number(ym[2]) - 1, 1, 12, 0, 0);
-      }
-      var ymd = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (ymd) {
-        return new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3]), 12, 0, 0);
-      }
-      var parsed = new Date(trimmed);
-      return isNaN(parsed.getTime()) ? null : parsed;
-    }
-
-    function formatDisplayDate(value) {
-      var date = parseFhirDate(value);
-      return !date ? value : date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-    }
-
-    // =========================================================================
-    // SMART Health Link (IPS Bundle Only — unchanged)
-    // =========================================================================
-
+    // SMART Health Link: encrypt the IPS, host it on the public SHL demo API,
+    // then put that short manifest URL in the link. Spec:
+    // https://hl7.org/fhir/uv/smart-health-cards-and-links/links-specification.html
     async function createHealthLink(data) {
       var status = document.getElementById("share-status");
       status.textContent = "Encrypting the summary…";
@@ -1153,26 +434,16 @@
     function medicationName(resource) {
       return codeText(resource.medicationCodeableConcept)
         || (resource.medicationReference && resource.medicationReference.display)
-        || codeText(resource.code)
         || "Medication";
     }
 
     function resultLine(resource) {
-      var name = codeText(resource.code) || (resource.resourceType === "DiagnosticReport" ? "Diagnostic Report" : "Result");
+      var name = codeText(resource.code) || "Result";
       var quantity = resource.valueQuantity;
       if (quantity && quantity.value != null) {
         return name + ": " + quantity.value + (quantity.unit ? " " + quantity.unit : "");
       }
       if (resource.valueString) return name + ": " + resource.valueString;
-      if (resource.valueCodeableConcept) {
-        var valText = codeText(resource.valueCodeableConcept);
-        if (valText) return name + ": " + valText;
-      }
-      if (resource.valueInteger != null) return name + ": " + resource.valueInteger;
-      if (resource.conclusion) {
-        var summaryText = resource.conclusion.length > 90 ? resource.conclusion.slice(0, 87) + "…" : resource.conclusion;
-        return name + ": " + summaryText;
-      }
       return name;
     }
 
@@ -1200,4 +471,15 @@
     function base64url(value) {
       var bytes = typeof value === "string" ? new TextEncoder().encode(value) : value;
       var binary = "";
-      bytes.forEach(function (byte) { binary += String.from
+      bytes.forEach(function (byte) { binary += String.fromCharCode(byte); });
+      return btoa(binary).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+    }
+
+    function showError(error) {
+      var node = document.getElementById("error");
+      node.hidden = false;
+      node.textContent = (error && error.message) || String(error);
+    }
+  </script>
+</body>
+</html>
