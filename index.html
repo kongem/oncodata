@@ -50,10 +50,8 @@
     .treatment-list li:last-child{border-bottom:0!important}
     .treatment-card{display:grid;gap:12px}
     .treatment-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-    .treatment-name{font-size:15px;font-weight:750;color:var(--navy);letter-spacing:-.02em}
+    .treatment-name{font-size:15px;font-weight:400;color:var(--navy);letter-spacing:-.02em}
     .treatment-subtitle{font-size:11px;color:var(--muted);margin-top:3px}
-    .treatment-status{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#eaf8fb;color:#176b85;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-    .treatment-status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan)}
     .progress-track{height:10px;border-radius:99px;background:#e8eef3;overflow:hidden}
     .progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .3s ease}
     .progress-caption{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px}
@@ -575,7 +573,7 @@
         var name = document.createElement("div"); name.className = "treatment-name"; name.textContent = codeText(procedure.code) || "Radiotherapy course";
         var sub = document.createElement("div"); sub.className = "treatment-subtitle"; sub.textContent = (procedure.bodySite || []).map(function (site) { return site.text || codeText(site); }).filter(Boolean).join(", ") || "Treatment site not recorded";
         heading.appendChild(name); heading.appendChild(sub); top.appendChild(heading);
-        var status = document.createElement("span"); status.className = "treatment-status"; status.textContent = (procedure.status || "status not recorded").replace(/-/g," "); top.appendChild(status); card.appendChild(top);
+        card.appendChild(top);
         if (progress.percent != null) {
           var metrics = document.createElement("div"); metrics.className = "treatment-metrics";
           [[progress.deliveredFractions != null ? progress.deliveredFractions + (progress.prescribedFractions ? " / " + progress.prescribedFractions : "") : "—","Fractions delivered"],
@@ -617,7 +615,7 @@
         var heading = document.createElement("div"); var name = document.createElement("div"); name.className = "treatment-name"; name.textContent = medicationName(medication);
         var date = resourceDate(medication); var sub = document.createElement("div"); sub.className = "treatment-subtitle"; sub.textContent = date ? "Recorded " + formatDisplayDate(date) : "Date not recorded";
         heading.appendChild(name); heading.appendChild(sub); top.appendChild(heading);
-        var status = document.createElement("span"); status.className = "treatment-status"; status.textContent = (medication.status || "status not recorded").replace(/-/g," "); top.appendChild(status); card.appendChild(top);
+        card.appendChild(top);
         var dose = medication.dosageInstruction && medication.dosageInstruction[0] && medication.dosageInstruction[0].text;
         if (!dose && medication.dosage && medication.dosage.text) dose = medication.dosage.text;
         if (dose) { var instructions = document.createElement("div"); instructions.className = "treatment-instructions"; instructions.textContent = dose; card.appendChild(instructions); }
@@ -627,8 +625,7 @@
         var li = document.createElement("li"); var card = document.createElement("div"); card.className = "treatment-card";
         var top = document.createElement("div"); top.className = "treatment-top";
         var name = document.createElement("div"); name.className = "treatment-name"; name.textContent = codeText(order.code) || "Systemic therapy order";
-        var status = document.createElement("span"); status.className = "treatment-status"; status.textContent = (order.status || "order status not recorded").replace(/-/g," ");
-        top.appendChild(name); top.appendChild(status); card.appendChild(top);
+        top.appendChild(name); card.appendChild(top);
         var detail = resourceNotes(order); if (detail) { var instructions = document.createElement("div"); instructions.className = "treatment-instructions"; instructions.textContent = detail; card.appendChild(instructions); }
         li.appendChild(card); list.appendChild(li);
       });
