@@ -35,8 +35,7 @@
     .demo-banner[hidden]{display:none}
     .signin-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
     .signin-actions a{display:inline-block;text-decoration:none;font-weight:700;padding:11px 23px;border-radius:999px}
-    .signin-actions li:first-child a{background:var(--orange);color:white}
-    .signin-actions li:last-child a{border:1px solid var(--line);background:white;color:var(--navy)}
+    .signin-actions li a{background:var(--orange);color:white}
     .signin-actions ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
     .record-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:0 0 20px;padding:0 0 10px}
     .record-tab{border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 16px}
@@ -129,11 +128,10 @@
       <p class="hero-copy">Your health information, organized into one clear view. Sign in securely to access your patient summary.</p>
       <div class="signin-actions">
         <ul>
-          <li><a href="./launch.html">Sign in</a></li>
-          <li><a href="./health.html">Health check</a></li>
+          <li><a href="#" id="sign-in">Sign in</a></li>
         </ul>
       </div>
-      <a class="demo-link" href="./?demo=glioblastoma">View synthetic glioblastoma demo patient</a>
+      <a class="demo-link" href="./?demo=glioblastoma">Demo GBM Patient</a>
     </section>
     <section id="record" hidden>
       <div class="page-heading">
@@ -236,6 +234,22 @@
     var params = new URLSearchParams(location.search);
     var cameBackFromAuth = params.has("code") || params.has("error") || params.has("state");
     var summary = null;
+
+    // Start SMART patient-standalone authorization directly from the landing page.
+    document.getElementById("sign-in").addEventListener("click", function (event) {
+      event.preventDefault();
+      var launchOptions = [3, "", "", "AUTO", 0, 0, 0, "", "", "", "", "", "", "", 0, 1, ""];
+      var encodedOptions = btoa(JSON.stringify(launchOptions)).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+      var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/" + encodedOptions + "/fhir";
+      FHIR.oauth2.authorize({
+        clientId: "my_web_app",
+        scope: "launch/patient openid fhirUser patient/Patient.read patient/AllergyIntolerance.read patient/Condition.read patient/MedicationRequest.read patient/MedicationAdministration.read patient/Immunization.read patient/Observation.read patient/Procedure.read patient/ServiceRequest.read patient/DiagnosticReport.read",
+        redirectUri: "index.html",
+        iss: sandboxIss
+      }).catch(function (error) {
+        window.alert("Could not start secure sign-in: " + (error.message || String(error)));
+      });
+    });
 
     // Only initialize the SMART session after the authorization server returns to this page.
     // A normal visit displays the landing page without attempting an OAuth callback.
