@@ -368,8 +368,26 @@
       var seizure={resourceType:"Condition",id:"gbm-seizure",clinicalStatus:{text:"Active"},code:{text:"Focal-onset seizure at presentation, currently controlled on levetiracetam"},onsetDateTime:dateOffset(-38)};
       var edema={resourceType:"Condition",id:"gbm-edema",clinicalStatus:{text:"Active"},code:{text:"Peritumoral cerebral oedema, improving post-operatively"},onsetDateTime:dateOffset(-35)};
       var surgery={resourceType:"Condition",id:"gbm-postop",clinicalStatus:{text:"Resolved"},code:{text:"Status post right temporal craniotomy and tumour resection"},onsetDateTime:dateOffset(-21)};
-      var radiationOrder={resourceType:"ServiceRequest",id:"gbm-radiation-order",status:"active",intent:"order",authoredOn:dateOffset(-9),code:{text:"Post-operative external beam radiotherapy to right temporal tumour bed — 60 Gy in 30 fractions"},occurrencePeriod:{start:dateOffset(-7),end:dateOffset(35)},note:[{text:"Synthetic plan: 2 Gy per fraction, 5 fractions weekly using image-guided IMRT/VMAT. Progress: 5/30 fractions (10 Gy); 25 remaining."}]};
-      var radiationCourse={resourceType:"Procedure",id:"gbm-radiation-course",status:"in-progress",code:{text:"External beam radiotherapy — 60 Gy in 30 fractions (2 Gy per fraction)"},performedPeriod:{start:dateOffset(-7),end:dateOffset(-1)},note:[{text:"Synthetic treatment record: 5/30 fractions completed; 10 Gy delivered; 25 fractions / 50 Gy remaining. Thermoplastic mask and daily image guidance."}]};
+      var radiationOrder={resourceType:"ServiceRequest",id:"gbm-radiation-order",status:"active",intent:"order",authoredOn:dateOffset(-9),
+        code:{text:"Prescribed external beam radiotherapy to right temporal tumour bed — 60 Gy in 30 fractions"},
+        subject:{reference:"Patient/synthetic-gbm-001"},reasonReference:[{reference:"Condition/gbm-diagnosis"}],
+        occurrencePeriod:{start:dateOffset(-7),end:dateOffset(35)},
+        note:[{text:"Synthetic prescription: 2 Gy per fraction, 5 fractions weekly, image-guided IMRT/VMAT. This is the prescribed course, not proof of delivered dose."}]};
+      var radiationCourse={resourceType:"Procedure",id:"gbm-radiation-course",meta:{profile:["http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-radiotherapy-course-summary"]},
+        identifier:[{system:"https://radresource.example/demo/radiotherapy-course",value:"GBM-RT-COURSE-001"}],
+        status:"in-progress",
+        category:{coding:[{system:"http://snomed.info/sct",code:"152198000",display:"Radiotherapy (procedure)"}]},
+        code:{coding:[{system:"http://snomed.info/sct",code:"1217123003",display:"Radiotherapy course of treatment"}],text:"Radiotherapy course of treatment"},
+        subject:{reference:"Patient/synthetic-gbm-001"},
+        basedOn:[{reference:"ServiceRequest/gbm-radiation-order"}],
+        reasonReference:[{reference:"Condition/gbm-diagnosis"}],
+        bodySite:[{text:"Right temporal lobe tumour bed"}],
+        performedPeriod:{start:dateOffset(-7),end:dateOffset(-1)},
+        extension:[
+          {url:"http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-radiotherapy-sessions",valueUnsignedInt:5},
+          {url:"http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-procedure-intent",valueCodeableConcept:{coding:[{system:"http://snomed.info/sct",code:"373808002",display:"Curative intent"}]}}
+        ],
+        note:[{text:"Synthetic delivered-treatment summary: 5 of 30 prescribed fractions completed. Dose delivered: 10 Gy (2 Gy × 5 fractions). Prescribed course: 60 Gy in 30 fractions. Remaining: 25 fractions / 50 Gy. Delivery dates and dose are illustrative; fraction-level treatment records and DICOM RT records are not represented in this summary resource."}]};
       // Fictional BSA: Mosteller sqrt(178 cm × 82 kg / 3600) ≈ 2.01 m².
       var meds=[
         med("gbm-tmz","Temozolomide 140 mg + 5 mg + 5 mg capsules (total 150 mg)","150 mg PO once daily (≈75 mg/m²/day; illustrative BSA 2.01 m²) throughout concurrent radiotherapy, planned up to 42 days. Take on an empty stomach; swallow capsules whole."),
@@ -409,8 +427,13 @@
       var radiationOrders = data.serviceRequests.filter(function (item) {
         return matches(radiationTerms, [codeText(item.code), item.intent, item.status, item.category && item.category.map(codeText).join(" ")]);
       });
-      var radiation = radiationProcedures.concat(radiationOrders).map(function (item) {
-        return { resource: item, title: codeText(item.code) || "Radiation treatment", detail: item.status ? "Status: " + item.status : "Treatment record" };
+      // The ServiceRequest is the prescription; the Procedure is the single
+      // delivered-course summary. Display only the Procedure to avoid duplication.
+      var radiation = radiationProcedures.map(function (item) {
+        var noteText = item.note && item.note.map(function (n) { return n.text; }).join(" ");
+        var delivered = noteText && /5 of 30 prescribed fractions completed\. Dose delivered: 10 Gy/.test(noteText);
+        return { resource: item, title: codeText(item.code) || "Radiotherapy course",
+          detail: delivered ? "Delivered: 5/30 fractions · 10 Gy of 60 Gy · 25 fractions remaining · In progress" : (item.status ? "Status: " + item.status : "Delivered treatment summary") };
       });
 
       var chemoMeds = data.medicationAdministrations.concat(data.medications).filter(function (item) {
