@@ -123,7 +123,7 @@
     <section id="signed-out">
       <img class="hero-logo" src="./oncodata-logo.svg" alt="Oncodata — connected oncology data at your fingertips">
       <p class="hero-kicker">FHIR · Interoperability · Oncology</p>
-      <p class="hero-copy">Connected oncology data, at your fingertips. Bring patient information together in one clear, accessible view.</p>
+      <p class="hero-copy">Oncology data, seamlessly connected. Bring patient information together in one clear, accessible view.</p>
       <div class="signin-actions">
         <ul>
           <li><a href="#" id="sign-in">Sign in</a></li>
@@ -144,10 +144,10 @@
         <div><div class="identity-label">Patient Demographics</div><p id="identity"></p></div>
       </section>
       <nav class="record-tabs" aria-label="Health record sections">
-        <button class="record-tab" id="ips-tab" type="button" role="tab" aria-controls="ips-panel" aria-selected="true">International Patient Summary</button>
-        <button class="record-tab" id="oncology-tab" type="button" role="tab" aria-controls="oncology-panel" aria-selected="false">Oncology</button>
+        <button class="record-tab" id="oncology-tab" type="button" role="tab" aria-controls="oncology-panel" aria-selected="true">Oncology Data</button>
+        <button class="record-tab" id="ips-tab" type="button" role="tab" aria-controls="ips-panel" aria-selected="false">International Patient Summary</button>
       </nav>
-      <section class="tab-panel" id="ips-panel" role="tabpanel" aria-labelledby="ips-tab">
+      <section class="tab-panel" id="ips-panel" role="tabpanel" aria-labelledby="ips-tab" hidden>
       <div class="section-heading">
         <div><div class="eyebrow">Clinical Overview</div><h2>Patient Summary</h2></div>
       </div>
@@ -175,7 +175,7 @@
       </div>
 
       </section>
-      <section class="tab-panel" id="oncology-panel" role="tabpanel" aria-labelledby="oncology-tab" hidden>
+      <section class="tab-panel" id="oncology-panel" role="tabpanel" aria-labelledby="oncology-tab">
         <div class="section-heading">
           <div><div class="eyebrow">Cancer care overview</div><h2>Oncology Care</h2></div>
         </div>
