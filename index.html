@@ -457,7 +457,7 @@
       var effective = item.effectiveDateTime || (item.effectivePeriod && (item.effectivePeriod.end || item.effectivePeriod.start));
       var occurrence = item.occurrenceDateTime || (item.occurrencePeriod && (item.occurrencePeriod.end || item.occurrencePeriod.start));
       return effective || performed || occurrence || item.onsetDateTime || item.recordedDate
-        || item.authoredOn || item.date || item.issued || item.meta && item.meta.lastUpdated || "";
+        || item.authoredOn || item.date || item.issued || "";
     }
 
     // Format an ISO FHIR date for a short patient-facing date label.
