@@ -139,23 +139,21 @@
       <div class="page-heading">
         <div><div class="eyebrow">Personal health information</div><h1>My Health Record</h1></div>
         <div class="page-actions">
-          <button id="share" type="button">Create Health Link</button>
+          <button id="share" type="button">Health Link</button>
           <a href="./" id="sign-out">Sign out</a>
         </div>
       </div>
-      <div class="demo-banner" id="demo-banner" hidden>DEMONSTRATION DATA ONLY — Synthetic patient and treatment details. Not real clinical information.</div>
       <section class="identity-panel" aria-label="Patient identity">
         <div class="identity-avatar" aria-hidden="true">✳</div>
-        <div><div class="identity-label">Patient Identity</div><p id="identity"></p></div>
+        <div><div class="identity-label">Patient Demographics</div><p id="identity"></p></div>
       </section>
       <nav class="record-tabs" aria-label="Health record sections">
         <button class="record-tab" id="ips-tab" type="button" role="tab" aria-controls="ips-panel" aria-selected="true">International Patient Summary</button>
-        <button class="record-tab" id="oncology-tab" type="button" role="tab" aria-controls="oncology-panel" aria-selected="false">Oncology Care</button>
+        <button class="record-tab" id="oncology-tab" type="button" role="tab" aria-controls="oncology-panel" aria-selected="false">Oncology</button>
       </nav>
       <section class="tab-panel" id="ips-panel" role="tabpanel" aria-labelledby="ips-tab">
       <div class="section-heading">
-        <div><div class="eyebrow">Clinical Overview</div><h2>Recent Patient Summary</h2><p>Recent information is shown first. Expand a section to view the full history.</p></div>
-        <span class="date-chip">◷ &nbsp;Last 6 months</span>
+        <div><div class="eyebrow">Clinical Overview</div><h2>Patient Summary</h2></div>
       </div>
       <div class="clinical-grid">
         <section class="clinical-card" aria-labelledby="problems-heading">
