@@ -1,21 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 250" role="img" aria-labelledby="title desc">
   <title id="title">Oncodata</title>
   <desc id="desc">Oncodata — Oncology data, seamlessly connected.</desc>
   <defs>
-    <linearGradient id="od" x1="26" y1="24" x2="160" y2="160" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#19C5D2"/>
-      <stop offset="1" stop-color="#087AA8"/>
+    <linearGradient id="teal" x1="38" y1="180" x2="220" y2="78" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06B6D4"/>
+      <stop offset="1" stop-color="#00A9C2"/>
     </linearGradient>
   </defs>
-  <!-- Interlocking O and d: one continuous visual system for connected oncology data. -->
-  <g transform="translate(18 16)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="79" cy="88" r="62" stroke="#102A46" stroke-width="15"/>
-    <path d="M79 26A62 62 0 0 1 141 88" stroke="url(#od)" stroke-width="15"/>
-    <path d="M141 88V18" stroke="url(#od)" stroke-width="15"/>
-    <path d="M141 88a62 62 0 1 1-18.2-43.8" stroke="url(#od)" stroke-width="15"/>
-    <path d="M123 44L141 26" stroke="#102A46" stroke-width="15"/>
-  </g>
-  <text x="190" y="105" fill="#102A46" font-family="Inter, Avenir Next, Segoe UI, Arial, sans-serif" font-size="91" font-weight="650" letter-spacing="-5">Onco</text>
-  <text x="408" y="105" fill="#08AFC3" font-family="Inter, Avenir Next, Segoe UI, Arial, sans-serif" font-size="91" font-weight="650" letter-spacing="-5">data</text>
-  <text x="197" y="151" fill="#53677F" font-family="Inter, Avenir Next, Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="2.6">ONCOLOGY DATA, SEAMLESSLY CONNECTED.</text>
+  <!-- Circular O mark with a sweeping teal connection motif. -->
+  <circle cx="125" cy="125" r="83" fill="none" stroke="#0B1F44" stroke-width="27"/>
+  <path d="M48 174 C91 128 151 91 226 82 C170 101 122 145 91 207 C73 199 59 189 48 174Z" fill="url(#teal)"/>
+  <path d="M47 173 C91 128 151 91 226 82" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <text x="250" y="160" fill="#0B1F44" font-family="Inter, Avenir Next, Segoe UI, Arial, sans-serif" font-size="132" font-weight="650" letter-spacing="-7">Onco</text>
+  <text x="565" y="160" fill="#06B6D4" font-family="Inter, Avenir Next, Segoe UI, Arial, sans-serif" font-size="132" font-weight="650" letter-spacing="-7">data</text>
+  <text x="250" y="211" fill="#354D70" font-family="Inter, Avenir Next, Segoe UI, Arial, sans-serif" font-size="27" font-weight="450" letter-spacing="3.2">Oncology data, seamlessly connected.</text>
 </svg>
