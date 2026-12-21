@@ -147,7 +147,6 @@
       <div class="page-heading">
         <div><div class="eyebrow">Personal health information</div><h1>My Health Record</h1></div>
         <div class="page-actions">
-          <button id="share" type="button">Share my Summary (QR)</button>
           <a href="./" id="sign-out">Sign out</a>
         </div>
       </div>
@@ -162,6 +161,7 @@
       <section class="tab-panel" id="ips-panel" role="tabpanel" aria-labelledby="ips-tab" hidden>
         <div class="section-heading">
           <div><div class="eyebrow">Clinical Overview</div><h2>Patient Summary</h2></div>
+          <button id="share-ips" type="button">Share International Patient Summary</button>
         </div>
         <div class="clinical-grid">
           <section class="clinical-card" aria-labelledby="problems-heading">
@@ -189,6 +189,7 @@
       <section class="tab-panel" id="oncology-panel" role="tabpanel" aria-labelledby="oncology-tab">
         <div class="section-heading">
           <div><div class="eyebrow">Cancer care overview</div><h2>Oncology Care</h2></div>
+          <button id="share-oncology" type="button">Share Oncology Summary</button>
         </div>
         <div class="oncology-grid">
           <section class="clinical-card wide" aria-labelledby="radiation-heading">
@@ -262,7 +263,8 @@
     var isGlioblastomaDemo = params.get("demo") === "glioblastoma";
     if (isGlioblastomaDemo) {
       document.getElementById("signed-out").hidden = true;
-      document.getElementById("share").hidden = true;
+      document.getElementById("share-ips").hidden = true;
+      document.getElementById("share-oncology").hidden = true;
     } else if (cameBackFromAuth) {
       document.getElementById("signed-out").hidden = true;
       FHIR.oauth2.ready()
@@ -277,24 +279,32 @@
       location.href = "./";
     });
 
-    document.getElementById("share").addEventListener("click", function () {
+    var shareReturnFocus = null;
+    function startShare(type, button) {
+      shareReturnFocus = button;
       var modal = document.getElementById("share-modal");
       modal.hidden = false;
       document.body.classList.add("modal-open");
+      document.getElementById("share-heading").textContent = type === "oncology" ? "Oncology Summary" : "International Patient Summary";
+      document.getElementById("share-description").textContent = type === "oncology"
+        ? "Generate an encrypted link containing the oncology information displayed on the Oncology Data tab."
+        : "Generate a shareable link to your International Patient Summary. Scan the QR code or copy the link below.";
       document.getElementById("share-link").hidden = true;
       document.getElementById("qr").style.display = "none";
       document.getElementById("copy-share-link").disabled = true;
       document.getElementById("share-status").textContent = "Preparing your secure link…";
       document.getElementById("share-close").focus();
-      createHealthLink(summary).catch(function (error) {
+      createHealthLink(summary, type).catch(function (error) {
         document.getElementById("share-status").textContent = error.message || String(error);
       });
-    });
+    }
+    document.getElementById("share-ips").addEventListener("click", function () { startShare("ips", this); });
+    document.getElementById("share-oncology").addEventListener("click", function () { startShare("oncology", this); });
 
     function closeShareModal() {
       document.getElementById("share-modal").hidden = true;
       document.body.classList.remove("modal-open");
-      document.getElementById("share").focus();
+      if (shareReturnFocus) shareReturnFocus.focus();
     }
     document.getElementById("share-close").addEventListener("click", closeShareModal);
     document.getElementById("share-close-bottom").addEventListener("click", closeShareModal);
@@ -845,11 +855,11 @@
     // SMART Health Link: encrypt the IPS, host it on the public SHL demo API,
     // then put that short manifest URL in the link. Spec:
     // https://hl7.org/fhir/uv/smart-health-cards-and-links/links-specification.html
-    async function createHealthLink(data) {
+    async function createHealthLink(data, type) {
       var status = document.getElementById("share-status");
       status.textContent = "Encrypting the summary…";
       var jose = await import("https://cdn.jsdelivr.net/npm/jose@4.15.5/+esm");
-      var bundle = ipsBundle(data);
+      var bundle = type === "oncology" ? oncologySummaryBundle(data) : ipsBundle(data);
       var keyBytes = crypto.getRandomValues(new Uint8Array(32));
       var key = base64url(keyBytes);
       var token = await new jose.CompactEncrypt(new TextEncoder().encode(JSON.stringify(bundle)))
@@ -877,7 +887,7 @@
       var payload = {
         url: "https://api.vaxx.link/api/shl/" + shl.id,
         key: key,
-        label: "International Patient Summary"
+        label: type === "oncology" ? "Oncology Summary" : "International Patient Summary"
       };
       var shlink = "shlink:/" + base64url(JSON.stringify(payload));
       var viewer = "https://viewer.tcpdev.org/shlink.html#" + shlink;
@@ -936,6 +946,88 @@
         timestamp: new Date().toISOString(),
         entry: entries
       };
+    }
+
+    function oncologySummaryBundle(data) {
+      // Include only records represented in the Oncology Data tab.
+      var radiationProcedures = data.procedures.filter(function (item) {
+        return matches(radiationTerms, [codeText(item.code), codeText(item.category), item.status, resourceNotes(item)]);
+      });
+      var radiationOrders = data.serviceRequests.filter(function (item) {
+        return matches(radiationTerms, [codeText(item.code), item.intent, item.status, item.category && item.category.map(codeText).join(" ")]);
+      });
+      var allMeds = data.medicationAdministrations.concat(data.medications);
+      var systemicMeds = allMeds.filter(function (item) {
+        return matches(systemicTerms, [medicationName(item), codeText(item.category), item.status, medicationDosage(item)]);
+      });
+      var systemicOrders = data.serviceRequests.filter(function (item) {
+        return matches(systemicTerms, [codeText(item.code), item.intent, item.status, item.category && item.category.map(codeText).join(" ")]);
+      });
+      var oncologyProblems = data.problems.filter(function (item) {
+        var codings = (item.code && item.code.coding) || [];
+        var text = codeText(item.code);
+        var hasOncologyCode = codings.some(function (coding) {
+          return /^(C[0-9]{2}|D0[0-9]|D3[7-9]|D4[0-8]|Z85|Z51\.0|Z51\.1)/i.test(coding.code || "") || /icd-o/i.test(coding.system || "");
+        });
+        if (hasOncologyCode) return true;
+        if (/\bbenign\b/i.test(text) && !/malignan|cancer|carcinoma|metasta/i.test(text)) return false;
+        return matches(oncologyTerms, [text]);
+      });
+      var oncologyResults = data.results.concat(data.diagnosticReports).filter(function (item) {
+        return matches(oncologyResultTerms, [codeText(item.code), item.conclusion, item.category && item.category.map(codeText).join(" ")]);
+      });
+      var oncologyMeds = allMeds.filter(function (item) {
+        var reasonText = Array.isArray(item.reasonCode) ? item.reasonCode.map(codeText).join(" ") : "";
+        var fields = [medicationName(item), codeText(item.category), medicationDosage(item)];
+        return matches(systemicTerms, fields) || matches(supportiveMedicationTerms, fields) || matches(oncologyTerms, [reasonText]);
+      });
+      var groups = [
+        { title: "Radiation treatments", resources: radiationProcedures.concat(radiationOrders) },
+        { title: "Chemotherapy and systemic treatments", resources: systemicMeds.concat(systemicOrders) },
+        { title: "Oncology problems", resources: oncologyProblems },
+        { title: "Allergies", resources: data.allergies },
+        { title: "Oncology medications", resources: oncologyMeds },
+        { title: "Oncology results", resources: oncologyResults }
+      ];
+      var seen = {};
+      var entries = [entry(data.patient)];
+      var sectionList = groups.map(function (group) {
+        var selected = group.resources.filter(function (resource) {
+          var key = resource.resourceType + "/" + (resource.id || "");
+          if (seen[key]) return false;
+          seen[key] = true;
+          return true;
+        }).map(entry);
+        entries = entries.concat(selected);
+        return { title: group.title, entry: selected };
+      });
+      // Keep BodyStructure targets referenced by selected radiotherapy Procedures.
+      var referencedBodies = (data.bodyStructures || []).filter(function (body) {
+        return radiationProcedures.some(function (procedure) {
+          return JSON.stringify(procedure).indexOf("BodyStructure/" + body.id) !== -1;
+        });
+      }).filter(function (body) {
+        var key = "BodyStructure/" + (body.id || "");
+        if (seen[key]) return false;
+        seen[key] = true;
+        return true;
+      }).map(entry);
+      entries = entries.concat(referencedBodies);
+      var composition = {
+        resourceType: "Composition", status: "final",
+        type: loinc("60591-5", "Patient summary Document"),
+        subject: { reference: "urn:uuid:" + data.patient.id },
+        date: new Date().toISOString(), title: "Oncology Summary",
+        author: [{ display: "Oncodata SMART Patient App" }],
+        section: sectionList.map(function (group) {
+          var result = { title: group.title };
+          if (group.entry.length) result.entry = group.entry.map(function (item) { return { reference: item.fullUrl }; });
+          else result.emptyReason = { text: "No information available" };
+          return result;
+        })
+      };
+      entries.unshift(entry(composition));
+      return { resourceType: "Bundle", type: "document", timestamp: new Date().toISOString(), entry: entries };
     }
 
     function entry(resource) {
