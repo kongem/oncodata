@@ -155,13 +155,13 @@
         <div><div class="identity-label">Patient Demographics</div><p id="identity"></p></div>
       </section>
       <nav class="record-tabs" role="tablist" aria-label="Health record sections">
-        <button class="record-tab" id="oncology-tab" type="button" role="tab" aria-controls="oncology-panel" aria-selected="true">Oncology Data</button>
-        <button class="record-tab" id="ips-tab" type="button" role="tab" aria-controls="ips-panel" aria-selected="false">International Patient Summary</button>
+        <button class="record-tab" id="oncology-tab" type="button" role="tab" aria-controls="oncology-panel" aria-selected="true">My Cancer Care</button>
+        <button class="record-tab" id="ips-tab" type="button" role="tab" aria-controls="ips-panel" aria-selected="false">Full Health Summary (IPS)</button>
       </nav>
       <section class="tab-panel" id="ips-panel" role="tabpanel" aria-labelledby="ips-tab" hidden>
         <div class="section-heading">
           <div><div class="eyebrow">Clinical Overview</div><h2>Patient Summary</h2></div>
-          <button id="share-ips" type="button">Share International Patient Summary</button>
+          <button id="share-ips" type="button">Share My Health Summary</button>
         </div>
         <div class="clinical-grid">
           <section class="clinical-card" aria-labelledby="problems-heading">
@@ -188,7 +188,7 @@
       </section>
       <section class="tab-panel" id="oncology-panel" role="tabpanel" aria-labelledby="oncology-tab">
         <div class="section-heading">
-          <div><div class="eyebrow">Cancer care overview</div><h2>Oncology Care</h2></div>
+          <div><div class="eyebrow">Oncology overview</div><h2>My Cancer Care</h2></div>
           <button id="share-oncology" type="button">Share Oncology Summary</button>
         </div>
         <div class="oncology-grid">
@@ -540,7 +540,7 @@
       var total = radiationProcedures.length + radiationOrders.length + chemoMeds.length + chemoOrders.length
         + oncologyProblems.length + data.allergies.length + oncologyMeds.length + oncologyResults.length;
       document.getElementById("oncology-status").textContent = total
-        ? "Showing " + total + " oncology-related entries and all available allergy records. Classification is based on the coded concepts and descriptions returned by the FHIR server."
+        ? "Showing " + total + " oncology-related entries and all available allergy records. This view highlights cancer-related records from your connected portal. Some records may not appear here—always confirm details with your care team."
         : "No matching oncology records were returned by the connected FHIR server. This may mean the sandbox has no oncology data, or that the server does not expose these resource types.";
     }
 
