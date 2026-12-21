@@ -263,8 +263,6 @@
     var isGlioblastomaDemo = params.get("demo") === "glioblastoma";
     if (isGlioblastomaDemo) {
       document.getElementById("signed-out").hidden = true;
-      document.getElementById("share-ips").hidden = true;
-      document.getElementById("share-oncology").hidden = true;
     } else if (cameBackFromAuth) {
       document.getElementById("signed-out").hidden = true;
       FHIR.oauth2.ready()
@@ -1112,7 +1110,8 @@
 
     // Render only after all tab handlers and section state have initialized.
     if (isGlioblastomaDemo) {
-      showSummary(createGlioblastomaDemo());
+      summary = createGlioblastomaDemo();
+      showSummary(summary);
     }
   </script>
 </body>
