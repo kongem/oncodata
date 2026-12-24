@@ -1,6 +1,6 @@
 # Oncodata - Connected Oncology Data
 
-A patient-facing SMART on FHIR R4 web app that brings oncology related clinical records together in one place: radiation therapy, chemotherapy/systemic treatments, cancer diagnoses, allergies, medications, bloodwork, and diagnostic reports, and lets patients share an encrypted SMART Health Link (QR code) with any care team. It runs as static files on GitHub Pages against the SMART Health IT R4 sandbox, which holds synthetic patients only.
+A patient facing SMART on FHIR app that brings oncology related clinical records together in one place: radiation therapy, chemotherapy/systemic treatments, cancer diagnoses, allergies, medications, bloodwork, and diagnostic reports, and lets patients share a SMART Health Link (QR code) with any care team. It runs as static files on GitHub Pages against the SMART Health IT R4 sandbox, which holds synthetic patients only.
 
 - **App:** https://kongem.github.io/oncodata/
 - **Repository:** https://github.com/kongem/oncodata
@@ -27,13 +27,11 @@ A patient-facing SMART on FHIR R4 web app that brings oncology related clinical 
 
 ### Option 2: Synthetic GBM demo patient
 
-The public SMART sandbox does not include detailed radiation therapy delivery records, so the app includes a built-in synthetic glioblastoma case to demonstrate active cancer treatment tracking without signing in:
+The public SMART sandbox does not include detailed radiation therapy delivery records, so the app includes a built-in mock glioblastoma case to demonstrate active cancer treatment tracking without signing in through SMART sandbox:
 
 1. Open `https://kongem.github.io/oncodata/`.
 2. Select **Demo GBM Patient** (or open `https://kongem.github.io/oncodata/?demo=glioblastoma`).
 3. **Success:** the page loads synthetic patient **Jordan Sample** with a **Radiation Treatments** progress card (**5 / 30 fractions delivered**, **1,000 / 6,000 cGy**, **17% complete · 25 fractions remaining**), chemotherapy instructions, oncology problems, allergies, supportive medications, weekly bloodwork, surgical pathology, and a post-op MRI report. Both **Share** buttons work in demo mode.
-
-If sign-in shows an error, select **Sign out** (or close the tab) and start again from step 1.
 
 ## Requirement 1: Working app and clear purpose
 
@@ -47,7 +45,7 @@ If sign-in shows an error, select **Sign out** (or close the tab) and start agai
 - Switch to **Full Health Summary (IPS)** to review the most recent 6 months of recorded data across Problems, Allergies, Medications, Immunizations, and Results, or expand any card with **See more / Show recent**.
 - Generate an encrypted SMART Health Link and QR code for either their **Oncology Summary** or their **Full Health Summary (IPS)**.
 
-**Changes from the starter app:** the starter was a basic patient standalone app that displayed five IPS sections filtered against today's date and a single inline Health Link box. Oncodata redesigns the UI around a primary **My Cancer Care** tab, expands FHIR retrieval from 5 to 10 resources, adds an oncology filtering layer and an mCODE-aligned radiation progress card, anchors the IPS 6 month window to each section's most recent recorded date, moves Health Link sharing into a popup with both Oncology and IPS exports.
+**Changes from the starter app:** the starter was a basic patient standalone app that displayed IPS sections and an inline Health Link box. Oncodata redesigns the UI around a primary **My Cancer Care** tab, expands FHIR retrieval to 10 resources, adds an oncology filtering layer and a  radiation treatment progress card, anchors the IPS 6 month window to each section's most recent recorded date, moves Health Link sharing into a popup with both Oncology and IPS exports.
 
 ## Requirement 2: FHIR data retrieval and use
 
@@ -89,11 +87,11 @@ Flow: `index.html` (**Sign in**) → sandbox login and approval → redirect to 
 
 ## Requirement 4: Accurate and understandable information
 
-- Labels are patient-facing (**My Cancer Care**, **Full Health Summary (IPS)**).
+- Labels are patient facing (**My Cancer Care**, **Full Health Summary (IPS)**).
 - Missing values fall back to plain labels (**"Gender not recorded"**, **"Date not recorded"**, **"Treatment site not recorded"**).
 - Empty sections show explicit messages (*"No radiation treatment records found."*, *"No matching records found."*) rather than implying no allergies, diagnoses, or treatments. Radiation orders without a delivered `Procedure` note that an order alone is not proof of treatment.
 - IPS sections show the most recent 6 months of recorded data by default, with a **See more / Show recent** toggle for complete history.
-- **Limitations shown and noted:** a footer note on **My Cancer Care** reminds users that some records may not appear and to confirm details with their care team; each query caps at `_count=100` without pagination; failed requests currently fall back to empty lists in `search()`; oncology filtering uses ICD-10/ICD-O prefixes and keywords rather than a full terminology service; chemotherapy shows prescribed instructions.
+- **Limitations shown and noted:** a footer on **My Cancer Care** reminds users that some records may not appear and to confirm details with their care team; each query caps at `_count=100` without pagination; failed requests currently fall back to empty lists in `search()`; oncology filtering uses ICD-10/ICD-O prefixes and keywords rather than a full terminology service; chemotherapy shows prescribed instructions.
 
 ## Requirement 5: Responsible development
 
@@ -118,5 +116,5 @@ Patients can generate a SMART Health Link QR code from either tab to share an up
 | `launch/launch.html` | Optional full SMART Patient Browser launcher (`patient-browser.smarthealthit.org`). |
 | `oncodata-logo.svg` | Full Oncodata logo for the header and landing card. |
 | `oncodata-mark.svg` | Circular icon for the demographics banner. |
-| `prompts/` | AI prompts used during development. |
+| `prompts/` | AI prompts used during development |
 | `.nojekyll` | Serves files as they are on GitHub Pages. |
