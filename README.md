@@ -116,5 +116,4 @@ Patients can generate a SMART Health Link QR code from either tab to share an up
 | `launch/launch.html` | Optional full SMART Patient Browser launcher (`patient-browser.smarthealthit.org`). |
 | `oncodata-logo.svg` | Full Oncodata logo for the header and landing card. |
 | `oncodata-mark.svg` | Circular icon for the demographics banner. |
-| `prompts/` | AI prompts used during development |
 | `.nojekyll` | Serves files as they are on GitHub Pages. |
